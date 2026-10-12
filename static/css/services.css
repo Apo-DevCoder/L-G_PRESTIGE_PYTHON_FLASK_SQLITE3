@@ -1,0 +1,230 @@
+.lora {
+  font-family: "Lora", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.first {
+    display: flex;
+    flex-direction: row;
+    width: 98%;
+    margin: 0 auto;
+
+}
+
+.first .text {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    margin-left: 10px;
+    border: 1px solid #bb9653;
+    border-radius: 10px;
+}
+
+.first .text .title {
+    font-family: "Lora", arial;
+    font-size: 36px;
+    font-weight: 500;
+
+    color: #bb9653;
+
+    text-align: center;
+    text-decoration: underline;
+
+    margin-bottom: 40px;
+
+}
+
+.first .text .description {
+    font-family: "Google Sans Flex", arial;
+    font-size: 20px;
+    font-weight: 400;
+
+    margin-top: 10px;
+}
+
+.first .img {
+    width: 50%;
+}
+
+.first .img img {
+    width: 100%;
+    height: auto;
+
+    border-radius: 10px;
+}
+
+.first .text .btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    margin-top: 50px;
+}
+
+.first .text .btn a {
+    margin: 20px 0;
+    padding: 10px 20px;
+
+    text-decoration: none;
+    color: #000;
+
+    background: linear-gradient(90deg, #bb9653, #fff, #bb9653);
+    border-radius: 10px;
+
+    border-bottom: 2px solid #fff;
+}
+
+.second {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 98%;
+    margin: 20px auto;
+    border: 1px solid #bb9653;
+    border-radius: 10px;
+}
+
+.second .text {
+    width: 100%;
+    margin: 10px auto;
+    text-align: center;
+}
+
+.second .text .title {
+    font-family: "Lora", arial;
+    font-size: 36px;
+    font-weight: 500;
+
+    color: #bb9653;
+
+    text-align: center;
+    text-decoration: underline;
+
+    margin-bottom: 20px;
+}
+
+.second .text .description {
+    font-family: "Google Sans Flex", arial;
+    font-size: 20px;
+    font-weight: 400;
+
+    margin-top: 7px;
+}
+
+.second .categories {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+
+.second .categories .services {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 33%;
+    margin: 10px 5px;
+    padding: 20px;
+
+    border: 1px solid #bb9653;
+    border-radius: 5px;
+}
+
+.second .categories .services img {
+    width: 50px;
+    height: 50px;
+}
+
+.second .categories .services .title {
+    font-family: "Lora", arial;
+    font-size: 36px;
+    font-weight: 500;
+
+    color: #bb9653;
+
+    text-align: center;
+
+    margin-bottom: 15px;
+}
+
+.second .categories .services .description {
+    font-family: "Google Sans Flex", arial;
+    font-size: 20px;
+    font-weight: 400;
+
+    margin-top: 5px;
+}
+
+@media (max-width: 890px) {
+
+    .first {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .first .img {
+        width: 100%;
+    }
+
+    .first .text {
+        width: 100%;
+        margin: 10px auto;
+        text-align: center;
+    }
+
+    .first .text .title {
+        font-size: 30px;
+    }
+
+    .first .text .description {
+        font-size: 12px;
+    }
+
+    .first .text .btn {
+        margin-top: 20px;
+    }
+
+    .first .text .btn a {
+        margin: 15px 0;
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    .second .categories {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    }
+
+    .second .categories .services {
+        width: 98%;
+    }
+
+    .second .text .title {
+        font-size: 30px;
+    }
+
+    .second .text .description {
+        font-size: 12px;
+    }
+
+    .second .categories .services .title {
+        font-size: 24px;
+    }
+
+    .second .categories .services .description {
+        font-size: 12px;
+    }
+}

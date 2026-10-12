@@ -1,0 +1,294 @@
+.lora {
+  font-family: "Lora", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+
+    width: 98%;
+    margin: 0 auto;
+}
+
+
+.page .image {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 99%;
+    margin: 0 auto;
+}
+
+.page .image img {
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.page .image .logo  {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, 40%);
+    width: auto;
+    max-width: 30%;
+    height: auto;
+}
+
+
+.page .information {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 70%;
+    margin: 20px auto;
+}
+
+.page .information .title {
+    text-align: center;
+
+    font-family: "Lora", Arial, Helvetica, sans-serif;
+    font-size: 50px;
+    color: #bb9653;
+
+    margin-bottom: 20px;
+}
+
+.page .information .description {
+    width: 75%;
+
+    text-align: center;
+    margin-bottom: 40px;
+
+    font-size: 20px;
+    color: #fff;
+}
+
+.page .information .engagements {
+    display: flex;
+    flex-direction: row;
+
+    width: 80%;
+
+    border-color: #bb9653;
+    border-radius: 10px;
+}
+
+.page .information .engagements legend {
+
+    font-size: 30px;
+    font-weight: 500;
+    font-family: "Lora", Arial, Helvetica, sans-serif;
+    color: #bb9653;
+
+    margin-left: 5%;
+    padding: 0 15px;
+}
+
+.page .information .engagements .cards {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 25%;
+    margin: 5px 5px;
+}
+
+.page .information .engagements .cards img {
+    width: 64px;
+    height: 64px;
+
+    margin: 10px 0;
+}
+
+.page .information .engagements .cards p {
+    font-size: 20px;
+
+    text-align: center;
+
+    margin-bottom: 10px;
+}
+
+.page .information .big-btn {
+    margin-top: 40px;
+    padding: 15px 30px;
+
+    background: linear-gradient(90deg, #bb9653, #fff, #bb9653);
+    font-size: 24px;
+    text-decoration: none;
+    color: #000;
+
+    border-radius: 10px;
+    border-bottom: 2px solid #fff;
+}
+
+.page .information .phone-mail {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    width: 80%;
+    margin-top: 50px;
+}
+
+.page .information .phone-mail .phone {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    width: 50%;
+
+    img {
+        width: 48px;
+        height: 48px;
+
+        margin-right: 30px;
+    }
+
+    p {
+        font-size: 20px;
+    }
+}
+
+.page .information .phone-mail .mail {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    width: 50%;
+
+    img {
+        width: 48px;
+        height: 48px;
+
+        margin-right: 40px;
+    }
+
+    a {
+        padding: 10px 20px;
+
+        background: linear-gradient(90deg, #bb9653, #fff, #bb9653);
+        font-size: 20px;
+        text-decoration: none;
+        color: #000;
+
+        border-radius: 10px;
+        border-bottom: 2px solid #fff;
+    }
+}
+
+
+@media (max-width: 890px) {
+
+    .page .image .logo  {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translate(-50%, 70%);
+        width: auto;
+        max-width: 40%;
+        height: auto;
+    }
+
+    .page .information {
+        width: 98%;
+    }
+
+    .page .information .title {
+        font-size: 30px;
+        margin-bottom: 20px;
+    }
+
+    .page .information .description {
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    .page .information .engagements {
+        width: 90%
+    }
+
+    .page .information .engagements legend {
+        font-size: 18px;
+    }
+
+    .page .information .engagements .cards img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .page .information .engagements .cards p {
+    font-size: 12px;
+    }
+
+    .page .information .big-btn {
+        margin-top: 40px;
+        padding: 10px 20px;
+
+        background: linear-gradient(90deg, #bb9653, #fff, #bb9653);
+        font-size: 16px;
+        text-decoration: none;
+        color: #000;
+
+        border-radius: 10px;
+        border-bottom: 2px solid #fff;
+    }
+
+    .page .information .phone-mail {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+
+        width: 98%;
+        margin-top: 40px;
+    }
+
+    .page .information .phone-mail .phone {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        width: 50%;
+
+        img {
+            width: 32px;
+            height: 32px;
+
+            margin-right: 20px;
+        }
+
+        p {
+            font-size: 14px;
+        }
+    }
+
+.page .information .phone-mail .mail {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    width: 50%;
+
+        img {
+            width: 32px;
+            height: 32px;
+
+            margin-right: 20px;
+        }
+
+        a {
+            padding: 7px 20px;
+            font-size: 12px;
+        }
+    }
+}

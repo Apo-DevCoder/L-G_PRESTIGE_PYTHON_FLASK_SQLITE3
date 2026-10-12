@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+
+<div class="first">
+    <div class="img">
+        <img src="{{ url_for('static', filename='img/pix2.png') }}" alt="serviettes">
+    </div>
+    <div class="text">
+        <p class="title">SERVICE DE MENAGE PROFESSIONNEL</p>
+        <p class="description">Un intérieur impeccable, à chaque intervention.</p>
+        <p class="description">Studio , appartement , maison , gîte de grande taille.</p>
+        <div class="btn">
+            <a href="../static/docs/L&G_Services_plaquette.pdf" download>Télécharger nôtre brochure</a>
+            <a href="">Demander un devis</a>
+        </div>
+    </div>
+</div>
+<div class="second">
+    <div class="text">
+        <p class="title">CONCIERGERIE</p>
+        <p class="description">Déléguez la gestion de votre bien.</p>
+        <p class="description">Nous nous occupons de tout, vous gardez l'esprit tranquille.</p>
+    </div>
+    <div class="categories">
+        <div class="services">
+            <img src="{{ url_for('static', filename='icon/key-set.png') }}" alt="cléset">
+            <p class="title">Essentiel</p>
+            <p class="description">L'autonomie accompagnée :</p>
+            <p class="description">Réservation, réponse aux voyageurs,</p>
+            <p class="description">Coordination du ménage.</p>
+        </div>
+        <div class="services">
+            <img src="{{ url_for('static', filename='icon/hotel-bell.png') }}" alt="cloche">
+            <p class="title">Confort</p>
+            <p class="description">La tranquillité au quotidien :</p>
+            <p class="description">Pack Essentiel et assistance 7J/7,</p>
+            <p class="description">Vérification des équipements.</p>
+        </div>
+        <div class="services">
+            <img src="{{ url_for('static', filename='icon/diamant.png') }}" alt="diamant">
+            <p class="title">Premium</p>
+            <p class="description">La solution clé en main :</p>
+            <p class="description">Gestion complète, ménage inclus,</p>
+            <p class="description">Compte rendu régulier.</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

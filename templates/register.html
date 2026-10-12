@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+
+{% block content %} 
+
+<div class="page">
+    <div class="img">
+        <img src="{{ url_for('static', filename='img/pix3.jpg') }}" alt="image">
+    </div>
+    <div class="register-form">
+        <p>Créer un compte</p>
+        <form action="" method="">
+            <div class="name">
+                <input type="text" name="name" id="name" placeholder="Nom de famille" required>
+                <input type="text" name="first_name" id="first_name" placeholder="Prénom" required>
+            </div>
+            <input type="email" name="email" id="email" placeholder="Adresse e-mail" required>
+            <select name="type" id="type" required>
+                <option value="particulier">particulier</option>
+                <option value="pro">Professionnel</option>
+            </select>
+            <input type="text" name="phone" id="phone" placeholder="Numéro de téléphone ( Facultatif )">
+            <input type="password" name="password" id="password" placeholder="Mot de passe" required>
+            <input type="password" name="confirm_password" id="confirm_password" placeholder="Confirmez le mot de passe" required>
+
+
+
+
+            
+
+
+
+    </div>
+</div>
+
+{% endblock %}
