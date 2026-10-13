@@ -31,7 +31,7 @@
     left: 50%;
     transform: translate(-50%, -5%);
     width: auto;
-    max-width: 30%;
+    max-width: 45%;
     height: auto;
 }
 
@@ -171,7 +171,7 @@
     }
 
     .ban .logo {
-        max-width: 50%;
+        max-width: 60%;
         transform: translate(-50%, 15%);
     }
 

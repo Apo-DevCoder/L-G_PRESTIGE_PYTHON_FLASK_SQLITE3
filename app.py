@@ -26,7 +26,7 @@ def contact():
 def register():
 
     if request.method == 'POST':
-        return "en construction"
+        return "in construction"
     
     return render_template('register.html')
 

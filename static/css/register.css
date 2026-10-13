@@ -1,0 +1,17 @@
+.lora {
+  font-family: "Lora", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.page {
+    display: flex;
+    flex-direction: row;
+}
+
+.page .image {
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+}

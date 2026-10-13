@@ -4,7 +4,7 @@
 {% block content %} 
 
 <div class="page">
-    <div class="img">
+    <div class="image">
         <img src="{{ url_for('static', filename='img/pix3.jpg') }}" alt="image">
     </div>
     <div class="register-form">
@@ -19,17 +19,11 @@
                 <option value="particulier">particulier</option>
                 <option value="pro">Professionnel</option>
             </select>
+            <input type="text" name="society" id="society" placeholder="Nom de la société ( Facultatif )">
             <input type="text" name="phone" id="phone" placeholder="Numéro de téléphone ( Facultatif )">
             <input type="password" name="password" id="password" placeholder="Mot de passe" required>
             <input type="password" name="confirm_password" id="confirm_password" placeholder="Confirmez le mot de passe" required>
-
-
-
-
-            
-
-
-
+            <button type="submit">S'inscrire</button>
     </div>
 </div>
 
