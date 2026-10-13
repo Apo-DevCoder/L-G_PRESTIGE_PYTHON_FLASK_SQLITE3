@@ -5,7 +5,7 @@
   font-style: normal;
 }
 
-.page {
+.contact_page {
     display: flex;
     flex-direction: column;
 
@@ -14,7 +14,7 @@
 }
 
 
-.page .image {
+.contact_page .image {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -24,12 +24,12 @@
     margin: 0 auto;
 }
 
-.page .image img {
+.contact_page .image img {
     object-fit: cover;
     border-radius: 10px;
 }
 
-.page .image .logo  {
+.contact_page .image .logo  {
     position: absolute;
     top: 0;
     left: 50%;
@@ -40,7 +40,7 @@
 }
 
 
-.page .information {
+.contact_page .information {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -49,7 +49,7 @@
     margin: 20px auto;
 }
 
-.page .information .title {
+.contact_page .information .title {
     text-align: center;
 
     font-family: "Lora", Arial, Helvetica, sans-serif;
@@ -59,7 +59,7 @@
     margin-bottom: 20px;
 }
 
-.page .information .description {
+.contact_page .information .description {
     width: 75%;
 
     text-align: center;
@@ -69,7 +69,7 @@
     color: #fff;
 }
 
-.page .information .engagements {
+.contact_page .information .engagements {
     display: flex;
     flex-direction: row;
 
@@ -79,7 +79,7 @@
     border-radius: 10px;
 }
 
-.page .information .engagements legend {
+.contact_page .information .engagements legend {
 
     font-size: 30px;
     font-weight: 500;
@@ -90,7 +90,7 @@
     padding: 0 15px;
 }
 
-.page .information .engagements .cards {
+.contact_page .information .engagements .cards {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -100,14 +100,14 @@
     margin: 5px 5px;
 }
 
-.page .information .engagements .cards img {
+.contact_page .information .engagements .cards img {
     width: 64px;
     height: 64px;
 
     margin: 10px 0;
 }
 
-.page .information .engagements .cards p {
+.contact_page .information .engagements .cards p {
     font-size: 20px;
 
     text-align: center;
@@ -115,7 +115,7 @@
     margin-bottom: 10px;
 }
 
-.page .information .big-btn {
+.contact_page .information .big-btn {
     margin-top: 40px;
     padding: 15px 30px;
 
@@ -128,7 +128,7 @@
     border-bottom: 2px solid #fff;
 }
 
-.page .information .phone-mail {
+.contact_page .information .phone-mail {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -137,7 +137,7 @@
     margin-top: 50px;
 }
 
-.page .information .phone-mail .phone {
+.contact_page .information .phone-mail .phone {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -157,7 +157,7 @@
     }
 }
 
-.page .information .phone-mail .mail {
+.contact_page .information .phone-mail .mail {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -188,7 +188,7 @@
 
 @media (max-width: 890px) {
 
-    .page .image .logo  {
+    .contact_page .image .logo  {
         position: absolute;
         top: 0;
         left: 50%;
@@ -198,38 +198,38 @@
         height: auto;
     }
 
-    .page .information {
+    .contact_page .information {
         width: 98%;
     }
 
-    .page .information .title {
+    .contact_page .information .title {
         font-size: 30px;
         margin-bottom: 20px;
     }
 
-    .page .information .description {
+    .contact_page .information .description {
         font-size: 12px;
         margin-bottom: 20px;
     }
 
-    .page .information .engagements {
+    .contact_page .information .engagements {
         width: 90%
     }
 
-    .page .information .engagements legend {
+    .contact_page .information .engagements legend {
         font-size: 18px;
     }
 
-    .page .information .engagements .cards img {
+    .contact_page .information .engagements .cards img {
         width: 32px;
         height: 32px;
     }
 
-    .page .information .engagements .cards p {
+    .contact_page .information .engagements .cards p {
     font-size: 12px;
     }
 
-    .page .information .big-btn {
+    .contact_page .information .big-btn {
         margin-top: 40px;
         padding: 10px 20px;
 
@@ -242,7 +242,7 @@
         border-bottom: 2px solid #fff;
     }
 
-    .page .information .phone-mail {
+    .contact_page .information .phone-mail {
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -251,7 +251,7 @@
         margin-top: 40px;
     }
 
-    .page .information .phone-mail .phone {
+    .contact_page .information .phone-mail .phone {
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -271,7 +271,7 @@
         }
     }
 
-.page .information .phone-mail .mail {
+.contact_page .information .phone-mail .mail {
     display: flex;
     flex-direction: row;
     align-items: center;
