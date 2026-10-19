@@ -22,6 +22,7 @@ def services():
 def contact():
     return render_template('contact.html')
 
+
 @app.route('/register', methods=['GET', 'POST'])
 def register():
 
@@ -29,6 +30,15 @@ def register():
         return "in construction"
     
     return render_template('register.html')
+
+
+@app.route('/login')
+def login():
+
+    if request.method == 'POST':
+        return "in construction"
+    
+    return render_template('login.html')
 
 
 
