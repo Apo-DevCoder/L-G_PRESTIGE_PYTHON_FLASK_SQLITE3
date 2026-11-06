@@ -4,8 +4,8 @@
     box-sizing: border-box;
 }
 
-.dynalight-regular {
-    font-family: "Dynalight", cursive;
+.petit-formal-script-regular {
+    font-family: "Petit Formal Script", cursive;
     font-weight: 400;
     font-style: normal;
 }
@@ -40,6 +40,7 @@ body {
     border-radius: 12px;
 
     background-color: #2f2317;
+    box-shadow: 0 2px 4px #000;
     color: #fff;
 
     .sandwich-button {
@@ -90,7 +91,7 @@ body {
         a {
             font-weight: 400;
             text-decoration: none;
-            background-color:#fff;
+            background: linear-gradient(70deg, #BB9635, #e8cc85, #ffffff, #e8cc85,#BB9635);
             color: #2f2317;
 
             padding: 5px 15px;
@@ -99,7 +100,7 @@ body {
         }
 
         a:hover {
-            background-color: #BB9635;
+            background: linear-gradient(120deg, #BB9635, #e8cc85, #ffffff, #e8cc85,#BB9635);
         }
     }
 }
@@ -142,55 +143,112 @@ body {
 
 .accueil {
     width: 99%;
-    margin: 0 auto;
+    height: 600px;
+    margin: 15px auto;
 
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
 
-    .image {
-        width: 100%;
-        height: 600px;
-        overflow: hidden;
-        margin: 0 auto;
+    background: url(../img/banniere.png);
+    border-radius: 12px;
+    box-shadow: 0 2px 4px #000;
 
-        position: relative;
+    .text {
         display: flex;
+        flex-direction: column;
         justify-content: center;
         align-items: center;
 
         img {
-            width: 100%;
-            height: 100%;
-            border-radius: 12px;
-            object-fit: cover;
-            object-position: center;
-        }
-    }
-
-    .text {
-        width: 99%;
-
-        margin: 0 auto;
-        text-align: center;
-
-        position: relative;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -150%);
-
-        .logo {
-            width: 35%;
-            height: 35%;
-            margin: 0 auto;
-            margin-bottom: 20px;
+            width: 60%;
         }
 
         .title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            font-family: "Dynalight", cursive;
+            margin: 20px auto;
+
+            font-size: 2.5em;
+            font-weight: bold;
+            font-family: "Petit Formal Script", cursive;
+            text-align: center;
+
+            color: #BB9635;
+            text-shadow: 0 2px 2px #000;
+        }
+    }
+}
+
+.services {
+    width: 99%;
+    margin: 10px auto;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    border: 2px solid #BB9635;
+    border-bottom: 6px solid #BB9635;
+    border-radius: 12px;
+
+    box-shadow: 0px 2px 6px #000;
+
+
+
+    .first {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+
+        background-color: #2f2317;
+        color: #fff;
+        border-radius: 9px;
+
+        .list {
+            width: 60%;
+
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+
+            p {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+
+                padding: 10px 20px;
+
+                font-size: 1.3em;
+                text-align: center;
+
+                img {
+                    width: 24px;
+                    height: 24px;
+
+                    margin-right: 10px;
+                }
+            }
+        }
+
+        .citation {
+            width: 40%;
+            background-color: #fff;
+
+            border-radius: 9px;
+
+            p {
+                padding: 10px 20px;
+                color: #BB9635;
+                text-shadow: 0px 2px 4px #000;
+
+                font-family: "Petit Formal Script", cursive;
+                font-size: 1.5em;
+                text-align: center;
+            }
         }
     }
 }
@@ -214,14 +272,25 @@ body {
     }
 
     .accueil {
+        height: 400px;
+        width: 95%;
+    }
+
+    .services {
         width: 95%;
 
-        .image {
-            height: 300px;
-        }
+        .first {
+            flex-direction: column;
 
-        .text {
-            transform: translate(-50%, -200%);
+            .list {
+                width: 100%;
+                font-size: 0.9em;
+            }
+
+            .citation {
+                width: 100%;
+                font-size: 1em;
+            }
         }
     }
 }
