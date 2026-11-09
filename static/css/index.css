@@ -188,14 +188,6 @@ body {
     justify-content: center;
     align-items: center;
 
-    border: 2px solid #BB9635;
-    border-bottom: 6px solid #BB9635;
-    border-radius: 12px;
-
-    box-shadow: 0px 2px 6px #000;
-
-
-
     .first {
         width: 100%;
         display: flex;
@@ -205,7 +197,12 @@ body {
 
         background-color: #2f2317;
         color: #fff;
-        border-radius: 9px;
+        
+        border: 2px solid #BB9635;
+        border-bottom: 6px solid #BB9635;
+        border-radius: 12px;
+
+        -shadow: 0px 2px 6px #000;
 
         .list {
             width: 60%;
@@ -251,6 +248,28 @@ body {
             }
         }
     }
+
+    .second {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+
+        margin-top: 20px;
+
+        .illustration {
+            width: 50%;
+            height: 500px;
+
+            background: url(../img/serviettes.png);
+            background-size: cover;
+            background-position: bottom;
+            background-repeat: no-repeat;
+
+            border-radius: 12px;
+        }
+    }
 }
 
 
@@ -283,13 +302,17 @@ body {
             flex-direction: column;
 
             .list {
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+
                 width: 100%;
                 font-size: 0.9em;
             }
 
             .citation {
                 width: 100%;
-                font-size: 1em;
+                font-size: 0.9em;
             }
         }
     }
