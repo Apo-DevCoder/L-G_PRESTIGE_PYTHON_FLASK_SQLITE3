@@ -305,7 +305,7 @@ body {
             }
 
             .description {
-                font-size: 1.5em;
+                font-size: 1.2em;
                 font-weight: 300;
 
                 text-align: center;
@@ -331,6 +331,62 @@ body {
 
             .download:hover {
                 background: linear-gradient(120deg, #BB9635, #e8cc85, #ffffff, #e8cc85,#BB9635);
+            }
+        }
+    }
+
+    .third {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        width: 100%;
+        margin-top: 15px;
+
+        background-color: #2f2317;
+        color: #fff;
+
+        border: 2px solid #BB9635;
+        border-bottom: 6px solid #BB9635;
+        border-radius: 12px;
+
+        .text {
+            margin-top: 15px;
+
+            text-align: center;
+
+            .title {
+                font-family: "Petit Formal Script", cursive;
+                font-size: 2.5em;
+                color: #BB9635;
+                text-shadow: 0px 2px 4px #fff;
+            }
+
+            .description {
+                margin-top: 15px;
+
+                font-size: 1.2em;
+                font-weight: 300;
+            }
+        }
+
+        .cards {
+            background-color: aqua;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+
+            .card {
+                width: 33%;
+                height: 200px;
+                margin: 15px 5px;
+                border: 2px solid #BB9635;
+                border-radius: 10px;
+
+                img {
+                    margin-top: 10px;
+                }
             }
         }
     }
