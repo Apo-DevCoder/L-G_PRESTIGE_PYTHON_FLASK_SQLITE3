@@ -774,7 +774,7 @@ body {
 
 .services .fourth .text .big-title {
     grid-column: 1 / -1;
-    font-family: "Encode Sans Expanded", sans-serif; /* Police sans-serif pour coller à l'image */
+    font-family: "Petit Formal Script", cursive; /* Police sans-serif pour coller à l'image */
     font-size: 2.2em;
     font-weight: 600;
     color: var(--gold-light); /* Couleur dorée de l'image */
