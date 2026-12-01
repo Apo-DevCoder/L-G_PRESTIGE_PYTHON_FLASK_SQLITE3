@@ -22,7 +22,7 @@
         <div class="categories">
             <a class="logo" href="#accueil"><img src="{{ url_for('static', filename='icons/logo.png') }}" alt="LOGO"></a>
             <a class="text" href="#services">NOS SERVICES</a>
-            <a class="text" href="">CONTACTS</a>
+            <a class="text" href="#contact">CONTACTS</a>
         </div>
         <div class="account-buttons">
             <a href="" class="btn-gold">SE CONNECTER</a>
@@ -32,7 +32,7 @@
     <div class="sandwich-menu" id="sandwich-menu">
         <a href="#accueil">ACCUEIL</a>
         <a href="#services">NOS SERVICES</a>
-        <a href="">CONTACTS</a>
+        <a href="#contact">CONTACTS</a>
     </div>
 
     <section class="accueil" id="accueil">
@@ -62,7 +62,7 @@
                 <p class="title">Ménage Professionnel</p>
                 <p class="subtitle">Un intérieur impeccable, à chaque intervention.</p>
                 <p class="description">Nous vous proposons un ménage professionnel, un service de qualité du studio au T4 ou pour vos grandes maisons ( + de 8 couchages ).</p>
-                <button class="download">Télécharger notre brochure.</button>
+                <a href="{{ url_for('static', filename='docs/plaquette_LG_Prestige.pdf') }}" class="download">Télécharger notre brochure.</a>
 
             </div>
         </div>
@@ -139,6 +139,127 @@
                 <p><span>EN OPTION</span>Intérieur des l'électroménagers | Vitres | Repassage</p>
                 <p><span>ZONE D'INTERVENTION</span>Tours et dans un rayon de 20km (au-delà, facturation sur devis)</p>
                 <p class="gold">Offre de lancement: 15% sur votre premier ménage (Nouveaux Clients)</p>
+            </div>
+        </div>
+        <div class="fifth">
+            <div class="illustration"></div>
+            <div class="text">
+                <p class="big-title">Prestations complémentaires</p>
+                <p class="subtitle">Des services sur mesure pour un séjour sans souci.</p>
+                <p class="description">Un aperçu de ce que nous proposons en complément.</p>
+            </div>
+            <div class="blocks">
+                <div class="left-block">
+                    <div class="block">
+                        <div class="vignette">
+                            <img src="{{ url_for('static', filename='icons/luggage.png') }}" alt="bagage">
+                        </div>
+                        <div class="text">
+                            <p class="title">Arrivée & Voyageurs</p>
+                            <p class="descr">Check-in tardif,</p>
+                            <p class="descr">panier d'accueil,</p>
+                            <p class="descr">courses avant arrivée.</p>
+                        </div>
+                    </div>
+                    <div class="block">
+                        <div class="vignette">
+                            <img src="{{ url_for('static', filename='icons/camera.png') }}" alt="appareil photo">
+                        </div>
+                        <div class="text">
+                            <p class="title">Valorisation du bien</p>
+                            <p class="descr">Shooting photo,</p>
+                            <p class="descr">création d'annonce Airbnb.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="right-block">
+                    <div class="block">
+                        <div class="vignette">
+                            <img src="{{ url_for('static', filename='icons/bath-towel.png') }}" alt="serviettes">
+                        </div>
+                        <div class="text">
+                            <p class="title">Logement & linge</p>
+                            <p class="descr">Gestion du linge,</p>
+                            <p class="descr">réassort de consommables,</p>
+                            <p class="descr">intervention d'urgence.</p>
+                        </div>
+                    </div>
+                    <div class="block">
+                        <div class="vignette">
+                            <img src="{{ url_for('static', filename='icons/hotel.png') }}" alt="hotel">
+                        </div>
+                        <div class="text">
+                            <p class="title">Services sur mesure</p>
+                            <p class="descr">Pack événement,</p>
+                            <p class="descr">à composer selon vos besoins.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="little-block"><img src="{{ url_for('static', filename='icons/bell.png') }}" alt="cloche">Grille tarifaire complète et devis personnalisé disponibles sur simple demande.</p>
+        </div>
+    </section>
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="illustration"></div>
+            <div class="text">
+                <img src="{{ url_for('static', filename='img/logo.png')}}" alt="logo">
+                <p class="big-title">Confiez-nous votre bien.</p>
+                <p class="description">Vous souhaitez gagner du temps, simplifier la gestion de votre location
+                    ou garantir un logement toujours impeccable ? Nous vous accompagnons à Tours et ses environs,
+                    avec sérieux et disponibilité.</p>
+            </div>
+            <fieldset>
+                <legend>Pourquoi nous choisir</legend>
+                <div class="blocks">
+                    <div class="block">
+                        <div class="vignette">
+                            <img src="{{ url_for('static', filename='icons/security.png') }}" alt="shield">
+                        </div>
+                        <div class="text">
+                            <p>Assuré RC Pro Pacifica</p>
+                        </div>
+                    </div>
+                    <div class="block">
+                        <div class="vignette">
+                            <img src="{{ url_for('static', filename='icons/rush.png') }}" alt="rush">
+                        </div>
+                        <div class="text">
+                            <p>Réactivité & disponibilité</p>
+                        </div>
+                    </div>
+                    <div class="block">
+                        <div class="vignette">
+                            <img src="{{ url_for('static', filename='icons/star.png') }}" alt="star">
+                        </div>
+                        <div class="text">
+                            <p>Prestations soignées</p>
+                        </div>
+                    </div>
+                    <div class="block">
+                        <div class="vignette">
+                            <img src="{{ url_for('static', filename='icons/user.png') }}" alt="user">
+                        </div>
+                        <div class="text">
+                            <p>Interlocuteur unique & local</p>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <a href="" class="devis-btn">Demandez votre devis gratuit</a>
+            <div class="end-section">
+                <p class="little-title">Parlons de votre projet</p>
+                <div class="blocks">
+                    <div class="block">
+                        <img src="{{ url_for('static', filename='icons/phone-call.png') }}" alt="phone">
+                        <p>06 10 29 91 36</p>
+                    </div>
+                    <div class="block">
+                        <img src="{{ url_for('static', filename='icons/mail.png') }}" alt="mail">
+                        <p>lgprestige37@gmail.com</p>
+                    </div>
+                </div>
+                <p class="society-info">SAS L&G Prestige Services . SIRET 108 004 326 00014 . TVA applicable . Assurance RC Pro Pacifica</p>
             </div>
         </div>
     </section>
