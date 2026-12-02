@@ -25,8 +25,8 @@
             <a class="text" href="#contact">CONTACTS</a>
         </div>
         <div class="account-buttons">
-            <a href="" class="btn-gold">SE CONNECTER</a>
-            <a href="" class="btn-gold">INSCRIVEZ-VOUS</a>
+            <button type="button" class="btn-gold" data-modal-open="modal-login">SE CONNECTER</button>
+            <button type="button" class="btn-gold" data-modal-open="modal-register">INSCRIVEZ-VOUS</button>
         </div>
     </div>
     <div class="sandwich-menu" id="sandwich-menu">
@@ -62,14 +62,14 @@
                 <p class="title">Ménage Professionnel</p>
                 <p class="subtitle">Un intérieur impeccable, à chaque intervention.</p>
                 <p class="description">Nous vous proposons un ménage professionnel, un service de qualité du studio au T4 ou pour vos grandes maisons ( + de 8 couchages ).</p>
-                <a href="{{ url_for('static', filename='docs/plaquette_LG_Prestige.pdf') }}" class="download">Télécharger notre brochure.</a>
+                <a href="{{ url_for('static', filename='docs/plaquette_LG_Prestige.pdf') }}" class="download">TELECHARGER NOTRE BROCHURE</a>
 
             </div>
         </div>
 
         <div class="third">
             <div class="text">
-                <p class="title">Conciergerie</p>
+                <p class="title">Nos formules</p>
                 <p class="description">Déléguez la gestion de votre bien.<br>
                                         Nous nous occupons de tout, vous gardez l'esprit tranquille.</p>
             </div>
@@ -264,7 +264,103 @@
         </div>
     </section>
 
+
+    <div class="modal-overlay" id="modal-login" role="dialog" aria-modal="true" aria-labelledby="modal-login-title">
+        <div class="modal">
+            <div class="modal-header">
+                <p class="modal-eyebrow">Espace client</p>
+                <h2 id="modal-login-title" class="modal-title">Connexion</h2>
+                <p class="modal-subtitle">Accédez à votre espace personnel.</p>
+            </div>
+
+            <form class="modal-form" action="" method="post" novalidate>
+                <div class="form-field">
+                    <label for="login-email">Adresse e-mail</label>
+                    <input type="email" id="login-email" name="email" autocomplete="email" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="login-password">Mot de passe</label>
+                    <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-check">
+                        <input type="checkbox" name="remember">
+                        <span>Se souvenir de moi</span>
+                    </label>
+                    <a href="#" class="form-link">Mot de passe oublié&nbsp;?</a>
+                </div>
+
+                <button type="submit" class="devis-btn modal-submit">Se connecter</button>
+
+                <p class="modal-switch">
+                    Pas encore de compte&nbsp;?
+                    <button type="button" class="modal-switch-btn" data-modal-switch="modal-register">Créer un compte</button>
+                </p>
+            </form>
+        </div>
+    </div>
+
+
+    <div class="modal-overlay" id="modal-register" role="dialog" aria-modal="true" aria-labelledby="modal-register-title">
+        <div class="modal">
+            <div class="modal-header">
+                <p class="modal-eyebrow">Nouveau client</p>
+                <h2 id="modal-register-title" class="modal-title">Créer un compte</h2>
+                <p class="modal-subtitle">Quelques informations suffisent pour commencer.</p>
+            </div>
+
+            <form class="modal-form" action="" method="post" novalidate>
+                <div class="form-row form-row--split">
+                    <div class="form-field">
+                        <label for="reg-firstname">Prénom</label>
+                        <input type="text" id="reg-firstname" name="firstname" autocomplete="given-name" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="reg-lastname">Nom</label>
+                        <input type="text" id="reg-lastname" name="lastname" autocomplete="family-name" required>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="reg-email">Adresse e-mail</label>
+                    <input type="email" id="reg-email" name="email" autocomplete="email" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="reg-phone">Téléphone <span class="form-optional">(facultatif)</span></label>
+                    <input type="tel" id="reg-phone" name="phone" autocomplete="tel">
+                </div>
+
+                <div class="form-field">
+                    <label for="reg-password">Mot de passe</label>
+                    <input type="password" id="reg-password" name="password" autocomplete="new-password" minlength="8" required>
+                    <small class="form-hint">8 caractères minimum.</small>
+                </div>
+
+                <div class="form-field">
+                    <label for="reg-password-confirm">Confirmer le mot de passe</label>
+                    <input type="password" id="reg-password-confirm" name="password_confirm" autocomplete="new-password" minlength="8" required>
+                </div>
+
+                <label class="form-check">
+                    <input type="checkbox" name="terms" required>
+                    <span>J'accepte les <a href="#" class="form-link">conditions générales</a>.</span>
+                </label>
+
+                <button type="submit" class="devis-btn modal-submit">Créer mon compte</button>
+
+                <p class="modal-switch">
+                    Déjà inscrit&nbsp;?
+                    <button type="button" class="modal-switch-btn" data-modal-switch="modal-login">Se connecter</button>
+                </p>
+            </form>
+        </div>
+    </div>
+
     <script src="{{ url_for('static', filename='js/sandwich_menu.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/modal.js') }}"></script>
 
 </body>
 </html>
