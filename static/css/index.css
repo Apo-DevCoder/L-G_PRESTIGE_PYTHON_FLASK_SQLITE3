@@ -8,7 +8,7 @@
 }
 
 /* =========================================================
-   VARIABLES (Adaptées à l'image : Noir profond & Or)
+   VARIABLES (Noir profond & Or)
    ========================================================= */
 :root {
     /* Palette sombre / or */
@@ -153,14 +153,12 @@ body {
 }
 
 /* ---- Tailles par contexte ---- */
-/* Boutons navbar : compacts, mais lisibles */
 .navbar .account-buttons .btn-gold {
     font-size: var(--btn-size-sm);
     padding: 10px 18px;
     text-transform: uppercase;
 }
 
-/* Bouton brochure : taille standard, casse normale */
 .services .second .text .download {
     font-size: var(--btn-size-md);
     font-weight: var(--btn-weight);
@@ -169,7 +167,6 @@ body {
     text-transform: none;
 }
 
-/* CTA devis : le plus imposant, en majuscules */
 .contact .devis-btn {
     font-size: var(--btn-size-lg);
     font-weight: var(--btn-weight-strong);
@@ -239,7 +236,7 @@ body {
     border-radius: var(--radius-sm);
     cursor: pointer;
 
-    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
 
     transition: var(--transition);
 }
@@ -464,7 +461,7 @@ body {
 
     background:
         linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-        url(../img/banniere.png) center / cover no-repeat;
+        url(../img/banniere.webp) center / cover no-repeat;
 
     border-radius: var(--radius-lg);
 
@@ -602,7 +599,7 @@ body {
     width: 50%;
     min-height: 500px;
 
-    background: url(../img/serviettes.png) bottom / cover no-repeat;
+    background: url(../img/serviettes.webp) bottom / cover no-repeat;
     border-radius: var(--radius-lg);
 
     box-shadow:
@@ -842,6 +839,13 @@ body {
     line-height: 1.2;
 }
 
+/* ---- Listes dans .fourth ---- */
+.services .fourth .block ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
 .services .fourth .block li {
     list-style: none;
     position: relative;
@@ -868,7 +872,7 @@ body {
     width: 100%;
     min-height: 100%;
 
-    background: url(../img/serviettes2.png) center / cover no-repeat;
+    background: url(../img/serviettes2.webp) center / cover no-repeat;
     border-radius: var(--radius-md);
 
     box-shadow: 0 0 0 1px rgba(197, 160, 89, 0.3);
@@ -950,7 +954,7 @@ body {
     width: 100%;
     min-height: 100%;
 
-    background: url(../img/vase.png) center / cover no-repeat;
+    background: url(../img/vase.webp) center / cover no-repeat;
     border-radius: var(--radius-md);
 
     box-shadow: 0 0 0 1px rgba(197, 160, 89, 0.3);
@@ -1069,12 +1073,33 @@ body {
     margin-bottom: 4px;
 }
 
-.services .fifth .block .text .descr {
+/* ---- Listes dans .fifth ---- */
+.services .fifth .block ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.services .fifth .block .text .descr,
+.services .fifth .block li.descr {
+    position: relative;
+    list-style: none;
+    padding-left: 14px;
     font-size: 0.86em;
     font-weight: 300;
     color: var(--text-dark);
     line-height: 1.4;
-    margin: 0;
+    margin: 3px 0;
+}
+
+.services .fifth .block li.descr::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--gold);
+    font-size: 1.1em;
+    line-height: 1;
 }
 
 .services .fifth .little-block {
@@ -1143,7 +1168,7 @@ body {
 .contact .illustration {
     width: 100%;
     min-height: 450px;
-    background: url(../img/contact.png) center / cover no-repeat;
+    background: url(../img/contact.webp) center / cover no-repeat;
     border-radius: var(--radius-md);
     box-shadow: 0 0 0 1px rgba(197, 160, 89, 0.3);
 }
@@ -1272,12 +1297,11 @@ body {
 }
 
 .contact .end-section .little-title {
-    font-family: "Encode Sans Expanded", sans-serif;
-    font-size: 1.5em;
-    font-weight: 700;
+    font-family: "Petit Formal Script", cursive;
+    font-size: 2em;
+    font-weight: 400;
     color: var(--gold-light);
     text-align: center;
-    letter-spacing: 1px;
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
 }
 
@@ -1339,7 +1363,6 @@ body.modal-open {
     overflow: hidden;
 }
 
-/* Quand une modale est ouverte, on rend le reste du document inerte */
 body.modal-open .navbar,
 body.modal-open .sandwich-menu,
 body.modal-open .accueil,
@@ -1385,7 +1408,7 @@ body.modal-open > footer {
     max-height: calc(100vh - 40px);
     overflow-y: auto;
 
-    padding: 40px 36px 36px;   /* plus aéré */
+    padding: 40px 36px 36px;
 
     background: var(--brown-900);
     border-radius: var(--radius-lg);
@@ -1402,7 +1425,6 @@ body.modal-open > footer {
     transform: translateY(0) scale(1);
 }
 
-/* Filet doré décoratif en haut */
 .modal::before {
     content: "";
     position: absolute;
@@ -1413,10 +1435,9 @@ body.modal-open > footer {
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
-/* En-tête */
 .modal-header {
-    margin-bottom: 32px;   /* plus d'espace */
-    padding-right: 0;      /* plus de croix à droite */
+    margin-bottom: 32px;
+    padding-right: 0;
     text-align: center;
 }
 
@@ -1445,11 +1466,10 @@ body.modal-open > footer {
     line-height: 1.5;
 }
 
-/* Formulaire — plus aérien */
 .modal-form {
     display: flex;
     flex-direction: column;
-    gap: 24px;   /* espacement augmenté entre les champs */
+    gap: 24px;
 }
 
 .form-row {
@@ -1469,7 +1489,7 @@ body.modal-open > footer {
 .form-field {
     display: flex;
     flex-direction: column;
-    gap: 8px;   /* plus d'espace entre label et input */
+    gap: 8px;
     text-align: left;
 }
 
@@ -1488,7 +1508,7 @@ body.modal-open > footer {
 
 .form-field input {
     width: 100%;
-    padding: 14px 16px;   /* plus généreux */
+    padding: 14px 16px;
 
     background: var(--brown-800);
     border: 1px solid rgba(197, 160, 89, 0.3);
@@ -1512,9 +1532,6 @@ body.modal-open > footer {
     box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
 }
 
-/* SUPPRESSION DU CONTOUR ROUGE */
-/* La règle input:invalid:not(:placeholder-shown) est retirée */
-
 .form-hint {
     font-size: 0.72em;
     color: var(--text-soft);
@@ -1522,7 +1539,6 @@ body.modal-open > footer {
     margin-top: 2px;
 }
 
-/* Cases à cocher */
 .form-check {
     display: inline-flex;
     align-items: center;
@@ -1541,7 +1557,6 @@ body.modal-open > footer {
     cursor: pointer;
 }
 
-/* Liens */
 .form-link {
     color: var(--gold);
     text-decoration: none;
@@ -1554,17 +1569,15 @@ body.modal-open > footer {
     text-decoration: underline;
 }
 
-/* Bouton de soumission */
 .modal-submit {
     width: 100%;
     max-width: none;
-    margin: 12px 0 0;   /* plus d'espace au-dessus */
+    margin: 12px 0 0;
     font-size: 0.95em;
     padding: 16px 24px;
     text-transform: uppercase;
 }
 
-/* Lien de bascule entre les deux modales */
 .modal-switch {
     text-align: center;
     font-size: 0.85em;
@@ -2028,7 +2041,6 @@ body.modal-open > footer {
         font-size: 0.7em;
     }
 
-    /* MODALES — tablette / mobile */
     .modal {
         padding: 32px 24px 28px;
         max-width: 100%;
@@ -2158,7 +2170,6 @@ body.modal-open > footer {
         font-size: 0.68em;
     }
 
-    /* MODALES — très petit écran */
     .modal-overlay {
         padding: 12px;
     }
