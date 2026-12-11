@@ -30,3 +30,11 @@ class Database_Handler:
         cursor.execute('INSERT INTO users (username, email, password) VALUES (?, ?, ?, ?, ?)', (firstname, lastname, email, phone, password))
         conn.commit()
         conn.close()
+
+    def check_user_exists(self, email):
+        conn = sqlite3.connect(self.path)
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM users WHERE username = ?', (email,))
+        user = cursor.fetchone()
+        conn.close()
+        return user is not None

@@ -8,32 +8,22 @@
 }
 
 /* =========================================================
-   VARIABLES (Noir profond & Or)
+   VARIABLES
    ========================================================= */
 :root {
-    /* Palette sombre / or */
     --brown-900: #121212;
     --brown-800: #1a1a1a;
     --brown-700: #222222;
-    --brown-600: #2a2a2a;
 
-    --gold-900: #8a6d1f;
     --gold-700: #a8842a;
     --gold: #c5a059;
     --gold-light: #e6d3a3;
     --gold-pale: #f0e0b0;
     --gold-shine: #fff6d6;
 
-    --cream: #f5f1e8;
     --bg: #0d0d0d;
     --text-dark: #e0e0e0;
     --text-soft: #b0b0b0;
-
-    --sh-light: rgba(255, 255, 255, 0.05);
-    --sh-dark: rgba(0, 0, 0, 0.8);
-
-    --sh-brown-light: #333333;
-    --sh-brown-dark: #050505;
 
     --radius-sm: 6px;
     --radius-md: 10px;
@@ -41,13 +31,12 @@
 
     --transition: all 0.3s ease;
 
-    /* ---- Typographie des boutons (harmonisée) ---- */
     --btn-font: "Encode Sans Expanded", sans-serif;
     --btn-weight: 600;
     --btn-weight-strong: 700;
-    --btn-size-sm: 0.72em;   /* navbar */
-    --btn-size-md: 0.88em;   /* standard / brochure */
-    --btn-size-lg: 1.05em;   /* CTA devis */
+    --btn-size-sm: 0.72em;
+    --btn-size-md: 0.88em;
+    --btn-size-lg: 1.05em;
     --btn-tracking: 0.06em;
 }
 
@@ -69,33 +58,11 @@ body {
     padding-top: 94px;
 }
 
-.petit-formal-script-regular {
-    font-family: "Petit Formal Script", cursive;
-    font-weight: 400;
-    font-style: normal;
-}
-
 /* =========================================================
-   ICÔNES EN OR
+   BOUTONS OR
    ========================================================= */
-.icon-gold {
-    filter:
-        invert(68%)
-        sepia(58%)
-        saturate(560%)
-        hue-rotate(2deg)
-        brightness(92%)
-        contrast(88%);
-}
-
-.icon-dark {
-    filter: brightness(0) saturate(100%);
-}
-
-/* =========================================================
-   BOUTONS OR — BASE COMMUNE
-   ========================================================= */
-.btn-gold,
+.connect-btn,
+.register-btn,
 .download,
 .devis-btn {
     display: inline-flex;
@@ -121,7 +88,8 @@ body {
     transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-.btn-gold:hover,
+.connect-btn:hover,
+.register-btn:hover,
 .download:hover,
 .devis-btn:hover {
     filter: brightness(1.1);
@@ -129,21 +97,24 @@ body {
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
 }
 
-.btn-gold:active,
+.connect-btn:active,
+.register-btn:active,
 .download:active,
 .devis-btn:active {
     transform: translateY(1px);
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
 }
 
-.btn-gold:focus-visible,
+.connect-btn:focus-visible,
+.register-btn:focus-visible,
 .download:focus-visible,
 .devis-btn:focus-visible {
     outline: 2px solid var(--gold-shine);
     outline-offset: 3px;
 }
 
-.btn-gold:disabled,
+.connect-btn:disabled,
+.register-btn:disabled,
 .download:disabled,
 .devis-btn:disabled {
     opacity: 0.55;
@@ -153,7 +124,8 @@ body {
 }
 
 /* ---- Tailles par contexte ---- */
-.navbar .account-buttons .btn-gold {
+.navbar .account-buttons .connect-btn,
+.navbar .account-buttons .register-btn {
     font-size: var(--btn-size-sm);
     padding: 10px 18px;
     text-transform: uppercase;
@@ -179,7 +151,7 @@ body {
 }
 
 /* =========================================================
-   NAVBAR — FIXE
+   NAVBAR
    ========================================================= */
 .navbar {
     position: fixed;
@@ -446,7 +418,7 @@ body {
 }
 
 /* =========================================================
-   ACCUEIL / BANNIÈRE
+   ACCUEIL
    ========================================================= */
 .accueil {
     width: 99%;
@@ -762,9 +734,7 @@ body {
     color: var(--text-soft);
 }
 
-/* =========================================================
-   FOURTH
-   ========================================================= */
+/* ---------- FOURTH ---------- */
 .services .fourth {
     width: 100%;
     display: grid;
@@ -839,7 +809,6 @@ body {
     line-height: 1.2;
 }
 
-/* ---- Listes dans .fourth ---- */
 .services .fourth .block ul {
     list-style: none;
     margin: 0;
@@ -925,9 +894,7 @@ body {
     font-size: 0.92em;
 }
 
-/* =========================================================
-   FIFTH
-   ========================================================= */
+/* ---------- FIFTH ---------- */
 .services .fifth {
     width: 100%;
     display: grid;
@@ -1073,7 +1040,6 @@ body {
     margin-bottom: 4px;
 }
 
-/* ---- Listes dans .fifth ---- */
 .services .fifth .block ul {
     list-style: none;
     margin: 0;
@@ -1280,9 +1246,6 @@ body {
     line-height: 1.4;
 }
 
-/* =========================================================
-   SECTION DE FIN
-   ========================================================= */
 .contact .end-section {
     display: flex;
     flex-direction: column;
@@ -1357,262 +1320,6 @@ body {
 }
 
 /* =========================================================
-   MODALES — CONNEXION & INSCRIPTION
-   ========================================================= */
-body.modal-open {
-    overflow: hidden;
-}
-
-body.modal-open .navbar,
-body.modal-open .sandwich-menu,
-body.modal-open .accueil,
-body.modal-open .services,
-body.modal-open .contact,
-body.modal-open > footer {
-    pointer-events: none;
-    user-select: none;
-}
-
-.modal-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 2000;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 20px;
-
-    background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.28s ease, visibility 0s linear 0.28s;
-}
-
-.modal-overlay.active {
-    visibility: visible;
-    opacity: 1;
-    pointer-events: auto;
-    transition: opacity 0.28s ease, visibility 0s linear 0s;
-}
-
-.modal {
-    position: relative;
-    width: 100%;
-    max-width: 460px;
-    max-height: calc(100vh - 40px);
-    overflow-y: auto;
-
-    padding: 40px 36px 36px;
-
-    background: var(--brown-900);
-    border-radius: var(--radius-lg);
-
-    box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.9),
-        0 0 0 1px rgba(197, 160, 89, 0.4);
-
-    transform: translateY(16px) scale(0.97);
-    transition: transform 0.32s cubic-bezier(0.22, 0.9, 0.35, 1);
-}
-
-.modal-overlay.active .modal {
-    transform: translateY(0) scale(1);
-}
-
-.modal::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 8%;
-    right: 8%;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-}
-
-.modal-header {
-    margin-bottom: 32px;
-    padding-right: 0;
-    text-align: center;
-}
-
-.modal-eyebrow {
-    font-size: 0.72em;
-    font-weight: 600;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 10px;
-}
-
-.modal-title {
-    font-family: "Petit Formal Script", cursive;
-    font-size: 2em;
-    font-weight: 600;
-    color: var(--gold-light);
-    line-height: 1.15;
-    margin-bottom: 8px;
-}
-
-.modal-subtitle {
-    font-size: 0.9em;
-    font-weight: 300;
-    color: var(--text-soft);
-    line-height: 1.5;
-}
-
-.modal-form {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-.form-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    flex-wrap: wrap;
-}
-
-.form-row--split {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-}
-
-.form-field {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    text-align: left;
-}
-
-.form-field label {
-    font-size: 0.82em;
-    font-weight: 500;
-    color: var(--gold-light);
-    letter-spacing: 0.3px;
-}
-
-.form-optional {
-    font-weight: 300;
-    color: var(--text-soft);
-    font-size: 0.9em;
-}
-
-.form-field input {
-    width: 100%;
-    padding: 14px 16px;
-
-    background: var(--brown-800);
-    border: 1px solid rgba(197, 160, 89, 0.3);
-    border-radius: var(--radius-sm);
-
-    color: var(--text-dark);
-    font-family: "Encode Sans Expanded", sans-serif;
-    font-size: 0.92em;
-
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-}
-
-.form-field input::placeholder {
-    color: #6a6a6a;
-}
-
-.form-field input:focus {
-    outline: none;
-    border-color: var(--gold);
-    background: var(--brown-700);
-    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
-}
-
-.form-hint {
-    font-size: 0.72em;
-    color: var(--text-soft);
-    font-weight: 300;
-    margin-top: 2px;
-}
-
-.form-check {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 0.82em;
-    font-weight: 300;
-    color: var(--text-dark);
-    cursor: pointer;
-    user-select: none;
-}
-
-.form-check input {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--gold);
-    cursor: pointer;
-}
-
-.form-link {
-    color: var(--gold);
-    text-decoration: none;
-    font-size: 0.82em;
-    transition: var(--transition);
-}
-
-.form-link:hover {
-    color: var(--gold-shine);
-    text-decoration: underline;
-}
-
-.modal-submit {
-    width: 100%;
-    max-width: none;
-    margin: 12px 0 0;
-    font-size: 0.95em;
-    padding: 16px 24px;
-    text-transform: uppercase;
-}
-
-.modal-switch {
-    text-align: center;
-    font-size: 0.85em;
-    font-weight: 300;
-    color: var(--text-soft);
-    margin-top: 12px;
-}
-
-.modal-switch-btn {
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-
-    color: var(--gold);
-    font-family: inherit;
-    font-size: 1em;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-
-    transition: var(--transition);
-}
-
-.modal-switch-btn:hover {
-    color: var(--gold-shine);
-}
-
-.modal-switch-btn:focus-visible {
-    outline: 2px solid var(--gold-shine);
-    outline-offset: 3px;
-    border-radius: 3px;
-}
-
-/* =========================================================
    RESPONSIVE
    ========================================================= */
 @media (max-width: 1024px) {
@@ -1620,7 +1327,8 @@ body.modal-open > footer {
         gap: 24px;
     }
 
-    .navbar .account-buttons .btn-gold {
+    .navbar .account-buttons .connect-btn,
+    .navbar .account-buttons .register-btn {
         font-size: 0.68em;
         padding: 9px 15px;
     }
@@ -1746,7 +1454,8 @@ body.modal-open > footer {
         gap: 8px;
     }
 
-    .navbar .account-buttons .btn-gold {
+    .navbar .account-buttons .connect-btn,
+    .navbar .account-buttons .register-btn {
         font-size: 0.62em;
         padding: 8px 12px;
     }
@@ -2040,29 +1749,6 @@ body.modal-open > footer {
     .contact .end-section .society-info {
         font-size: 0.7em;
     }
-
-    .modal {
-        padding: 32px 24px 28px;
-        max-width: 100%;
-    }
-
-    .modal-header {
-        margin-bottom: 26px;
-    }
-
-    .modal-title {
-        font-size: 1.7em;
-    }
-
-    .form-row--split {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .modal-submit {
-        font-size: 0.88em;
-        padding: 14px 20px;
-    }
 }
 
 @media (max-width: 400px) {
@@ -2070,7 +1756,8 @@ body.modal-open > footer {
         font-size: 12px;
     }
 
-    .navbar .account-buttons .btn-gold {
+    .navbar .account-buttons .connect-btn,
+    .navbar .account-buttons .register-btn {
         padding: 7px 10px;
         font-size: 0.58em;
     }
@@ -2168,36 +1855,5 @@ body.modal-open > footer {
 
     .contact .end-section .society-info {
         font-size: 0.68em;
-    }
-
-    .modal-overlay {
-        padding: 12px;
-    }
-
-    .modal {
-        padding: 28px 20px 24px;
-    }
-
-    .modal-header {
-        margin-bottom: 22px;
-    }
-
-    .modal-title {
-        font-size: 1.55em;
-    }
-
-    .modal-eyebrow {
-        font-size: 0.68em;
-        letter-spacing: 2px;
-    }
-
-    .form-field input {
-        padding: 12px 14px;
-        font-size: 0.88em;
-    }
-
-    .modal-submit {
-        font-size: 0.85em;
-        padding: 13px 18px;
     }
 }

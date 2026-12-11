@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Petit+Formal+Script&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login_page.css') }}">
+    <link rel="icon" href="../static/icons/diamond.png" sizes="any">
+    <title>L&G PRESTIGE SERVICES</title>
+</head>
+<body>
+    <div class="login_page">
+        <div class="logo">
+            <img src="../static/img/logo.png" alt="logo">
+        </div>
+        <div class="login_form">
+            <h2 class="title">Se connecter</h2>
+            <p class="subtitle">Pour acceder à votre espace client.</p>
+            <form action="" method="POST">
+                
+                <div class="form-field">
+                    <label for="log-email">Adresse e-mail</label>
+                    <input type="email" id="log-email" name="email" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="log-password">Mot de passe</label>
+                    <input type="password" id="log-password" name="password" required>
+                </div>
+
+                <p class="reset_password">Mot de passe oublié ? <a href="">réinitialiser</a></p>
+
+                <button type="submit">Connexion</button>
+                <p class="switch">Pas de compte ? <a href="{{ url_for('register_page') }}">Inscrivez vous</a></p>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
