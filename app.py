@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 from database_handler import Database_Handler
+from tools import *
 
 
 app = Flask(__name__)
@@ -21,7 +22,12 @@ def client():
 
 @app.route('/register_page', methods=['GET', 'POST'])
 def register_page():
-    return render_template('register_page.html')
+
+    if 'error' in request.args:
+        error = request.args.get('error')
+        return render_template('register_page.html', error=error)
+    else:
+        return render_template('register_page.html')
 
 
 @app.route('/register', methods=['POST'])
@@ -36,15 +42,67 @@ def register():
         password = request.form['password']
         confirm_password = request.form['password_confirm']
 
-        return "test ok"
+        if db_handler.check_user_exists(email):
+            error = "E-mail déjà existant."
+            return redirect(url_for('register_page', error=error))
 
+        if not password == confirm_password:
+            error = "Les mots de passe ne correspondent pas."
+            return redirect(url_for('register_page', error=error))
+        
+        else:
+            try:
+                hashed_password = hash_password(password)
+                db_handler.add_user(firstname, lastname, email, phone, hashed_password)
+
+                success = "Compte crée avec succès, veuillez vous connecter."
+                return redirect(url_for('login_page', success=success))
+            
+            except:
+                error = "Une erreur est survenue, veuillez réessayer."
+                return redirect(url_for('register_page', error=error))
+      
     else:
         return redirect(url_for('index'))
 
 
 @app.route('/login_page', methods=['GET', 'POST'])
 def login_page():
-    return render_template('login_page.html')
+
+    if 'error' in request.args:
+        error = request.args.get('error')
+        return render_template('login_page.html', error=error)
+
+    elif 'success' in request.args:
+        success = request.args.get('success')
+        return render_template('login_page.html', success=success)
+
+    else:
+        return render_template('login_page.html')
+
+
+@app.route('/login', methods=['POST'])
+def login():
+
+    if request.method == 'POST':
+        email = request.form['email']
+        password = request.form['password']
+
+        if db_handler.check_user_exists(email):
+
+            if db_handler.check_password(email, password):
+                return f"login ok, bienvenue {email}."
+            else:
+                error = "E-mail ou mot de passe incorrect."
+                return redirect(url_for('login_page', error=error))
+            
+        else:
+            error = "E-mail ou mot de passe incorrect."
+            return redirect(url_for('login_page', error=error))
+      
+    else:
+        return redirect(url_for('index'))
+
 
 
 if __name__ == '__main__':

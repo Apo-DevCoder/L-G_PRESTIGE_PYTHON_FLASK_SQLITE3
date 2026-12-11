@@ -19,7 +19,20 @@
         <div class="login_form">
             <h2 class="title">Se connecter</h2>
             <p class="subtitle">Pour acceder à votre espace client.</p>
-            <form action="" method="POST">
+
+            {% if error %}
+                <div class="error">
+                    <p>{{ error }}</p>
+                </div>
+            {% endif %}
+
+            {% if success %}
+                <div class="success">
+                    <p>{{ success }}</p>
+                </div>
+            {% endif %}
+
+            <form action="{{ url_for('login') }}" method="POST">
                 
                 <div class="form-field">
                     <label for="log-email">Adresse e-mail</label>

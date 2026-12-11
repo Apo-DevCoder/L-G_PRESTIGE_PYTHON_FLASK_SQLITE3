@@ -19,6 +19,13 @@
         <div class="register_form">
             <h2 class="title">Créer un compte</h2>
             <p class="subtitle">Quelques informations suffisent pour commencer.</p>
+
+            {% if error %}
+                <div class="error">
+                    <p>{{ error }}</p>
+                </div>
+            {% endif %}
+
             <form action="{{ url_for('register') }}" method="POST">
                 <div class="form-row">
                     <div class="form-field">

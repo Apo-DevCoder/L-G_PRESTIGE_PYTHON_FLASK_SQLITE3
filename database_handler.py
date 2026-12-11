@@ -1,4 +1,5 @@
 import sqlite3
+from tools import *
 
 class Database_Handler:
 
@@ -14,6 +15,8 @@ class Database_Handler:
         cursor.execute('''
             CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            firstname TEXT NOT NULL,
+            lastname TEXT NOT NULL,
             email TEXT NOT NULL UNIQUE,
             phone TEXT ,
             password TEXT NOT NULL
@@ -27,14 +30,29 @@ class Database_Handler:
     def add_user(self, firstname, lastname, email, phone, password):
         conn = sqlite3.connect(self.path)
         cursor = conn.cursor()
-        cursor.execute('INSERT INTO users (username, email, password) VALUES (?, ?, ?, ?, ?)', (firstname, lastname, email, phone, password))
+        cursor.execute('INSERT INTO users (firstname, lastname, email, phone, password) VALUES (?, ?, ?, ?, ?)', (firstname, lastname, email, phone, password))
         conn.commit()
         conn.close()
+
+    def get_user(self, email):
+        conn = sqlite3.connect(self.path)
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM users WHERE email = ?', (email,))
+        user = cursor.fetchone()
+        conn.close()
+        return user
 
     def check_user_exists(self, email):
         conn = sqlite3.connect(self.path)
         cursor = conn.cursor()
-        cursor.execute('SELECT * FROM users WHERE username = ?', (email,))
+        cursor.execute('SELECT * FROM users WHERE email = ?', (email,))
         user = cursor.fetchone()
         conn.close()
         return user is not None
+
+    def check_password(self, email, password):
+        user = self.get_user(email)
+        if user:
+            user_password = user[5]
+            return check_password(password, user_password)
+        return False

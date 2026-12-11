@@ -24,6 +24,14 @@
     --text-dark: #e0e0e0;
     --text-soft: #b0b0b0;
 
+    --error: #e05c5c;
+    --error-bg: rgba(224, 92, 92, 0.08);
+    --error-border: rgba(224, 92, 92, 0.45);
+
+    --success: #4caf82;
+    --success-bg: rgba(76, 175, 130, 0.08);
+    --success-border: rgba(76, 175, 130, 0.45);
+
     --radius-sm: 6px;
     --radius-md: 10px;
     --radius-lg: 14px;
@@ -134,6 +142,74 @@ body {
     text-align: center;
     line-height: 1.5;
     margin-bottom: 32px;
+}
+
+/* =========================================================
+   MESSAGES (erreur / succès)
+   ========================================================= */
+.login_form .error,
+.login_form .success {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-bottom: 24px;
+    padding: 14px 18px;
+
+    border-radius: var(--radius-sm);
+
+    font-size: 0.86em;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.login_form .error {
+    background: var(--error-bg);
+    border: 1px solid var(--error-border);
+    border-left: 3px solid var(--error);
+    color: var(--error);
+}
+
+.login_form .success {
+    background: var(--success-bg);
+    border: 1px solid var(--success-border);
+    border-left: 3px solid var(--success);
+    color: var(--success);
+}
+
+.login_form .error::before,
+.login_form .success::before {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+
+    border-radius: 50%;
+    color: var(--brown-900);
+
+    font-family: var(--btn-font);
+    font-size: 0.85em;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.login_form .error::before {
+    content: "!";
+    background: var(--error);
+}
+
+.login_form .success::before {
+    content: "✓";
+    background: var(--success);
+}
+
+.login_form .error p,
+.login_form .success p {
+    margin: 0;
 }
 
 /* =========================================================
@@ -342,6 +418,13 @@ body {
         margin-bottom: 26px;
     }
 
+    .login_form .error,
+    .login_form .success {
+        font-size: 0.84em;
+        padding: 12px 16px;
+        margin-bottom: 20px;
+    }
+
     .login_form form {
         gap: 20px;
     }
@@ -400,6 +483,21 @@ body {
         margin-bottom: 22px;
     }
 
+    .login_form .error,
+    .login_form .success {
+        font-size: 0.8em;
+        padding: 11px 14px;
+        margin-bottom: 18px;
+        gap: 8px;
+    }
+
+    .login_form .error::before,
+    .login_form .success::before {
+        width: 18px;
+        height: 18px;
+        font-size: 0.8em;
+    }
+
     .login_form form {
         gap: 18px;
     }
@@ -445,6 +543,13 @@ body {
 
     .login_form .title {
         font-size: 1.5em;
+    }
+
+    .login_form .error,
+    .login_form .success {
+        font-size: 0.78em;
+        padding: 10px 12px;
+        margin-bottom: 16px;
     }
 
     .form-field input {
