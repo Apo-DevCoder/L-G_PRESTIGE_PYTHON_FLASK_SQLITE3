@@ -28,7 +28,7 @@
         {% if session['user'] %}
             <div class="account">
                 <p>Bienvenue {{ session['user'] }}.</p>
-                <a href="" class="account-page">MON ESPACE CLIENT</a>
+                <a href="{{ url_for('client_page') }}" class="account-page">MON ESPACE CLIENT</a>
                 <a href="{{ url_for('logout') }}" class="disconnect">DÉCONNEXION</a>
             </div>
         {% else %}

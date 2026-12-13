@@ -105,6 +105,14 @@ def login():
         return redirect(url_for('index'))
 
 
+@app.route('/client_page', methods=['GET', 'POST'])
+def client_page():
+    if session['user']:
+        return render_template('client_page.html')
+
+    return redirect(url_for('index'))
+
+
 @app.route('/logout')
 def logout():
     session.clear()
