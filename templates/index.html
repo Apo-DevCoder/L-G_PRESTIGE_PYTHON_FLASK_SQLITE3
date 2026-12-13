@@ -25,10 +25,18 @@
             <a class="text" href="#services">NOS SERVICES</a>
             <a class="text" href="#contact">CONTACTS</a>
         </div>
-        <div class="account-buttons">
-            <a class="connect-btn" href="{{ url_for('login_page') }}">SE CONNECTER</a>
-            <a class="register-btn" href="{{ url_for('register_page') }}">INSCRIVEZ-VOUS</a>
-        </div>
+        {% if session['user'] %}
+            <div class="account">
+                <p>Bienvenue {{ session['user'] }}.</p>
+                <a href="" class="account-page">MON ESPACE CLIENT</a>
+                <a href="{{ url_for('logout') }}" class="disconnect">DÉCONNEXION</a>
+            </div>
+        {% else %}
+            <div class="account-buttons">
+                <a class="connect-btn" href="{{ url_for('login_page') }}">SE CONNECTER</a>
+                <a class="register-btn" href="{{ url_for('register_page') }}">INSCRIVEZ-VOUS</a>
+            </div>
+        {% endif %}
     </div>
     <div class="sandwich-menu" id="sandwich-menu">
         <a href="#accueil">ACCUEIL</a>
@@ -280,5 +288,8 @@
             </div>
         </div>
     </section>
+
+    <script src="../static/js/sandwich_menu.js"></script>
+
 </body>
 </html>

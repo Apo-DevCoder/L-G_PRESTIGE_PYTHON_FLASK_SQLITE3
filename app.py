@@ -91,7 +91,8 @@ def login():
         if db_handler.check_user_exists(email):
 
             if db_handler.check_password(email, password):
-                return f"login ok, bienvenue {email}."
+                session['user'] = db_handler.get_user(email)[1]
+                return redirect(url_for('index'))
             else:
                 error = "E-mail ou mot de passe incorrect."
                 return redirect(url_for('login_page', error=error))
@@ -102,6 +103,12 @@ def login():
       
     else:
         return redirect(url_for('index'))
+
+
+@app.route('/logout')
+def logout():
+    session.clear()
+    return redirect(url_for('index'))
 
 
 
