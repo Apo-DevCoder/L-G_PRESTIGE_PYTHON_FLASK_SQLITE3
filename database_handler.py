@@ -1,4 +1,5 @@
 import sqlite3
+from datetime import datetime, timedelta, UTC
 from tools import *
 
 class Database_Handler:
@@ -73,3 +74,19 @@ class Database_Handler:
         cursor.execute('INSERT INTO password_reset_tokens (user_email, token, expires_at) VALUES (?, ?, ?)', (user_email, token, expires_at))
         conn.commit()
         conn.close()
+
+    def check_valid_token(self, token):
+        conn = sqlite3.connect(self.path)
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM password_reset_tokens WHERE token = ? AND used = 0 AND expires_at > ?', (token, datetime.now(UTC)))
+        valid_token = cursor.fetchone()
+        conn.close()
+        return valid_token is not None
+
+    def get_token_email(self, token):
+            conn = sqlite3.connect(self.path)
+            cursor = conn.cursor()
+            cursor.execute('SELECT * FROM password_reset_tokens WHERE token = ?', (token,))
+            token_user = cursor.fetchone()
+            conn.close()
+            return token_user

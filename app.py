@@ -147,7 +147,7 @@ def forgot_pwd():
             reset_link = url_for('reset_pwd_page', token=token, _external=True)
 
             msg = Message('L&G Prestige Services , réinitialisation de votre mot de passe.', recipients=[email])
-            msg_body = f'Veuillez cliquer sur le lien suivant pour réinitialiser votre mot de passe : {reset_link}'
+            msg.body = f'Veuillez cliquer sur le lien suivant pour réinitialiser votre mot de passe : {reset_link}'
             mail.send(msg)
 
             message = "Si l'adresse e-mail existe, un e-mail de réinitialisation a été envoyé."
@@ -163,7 +163,17 @@ def forgot_pwd():
 
 @app.route('/reset_pwd_page', methods=['GET', 'POST'])
 def reset_pwd_page():
-    return render_template('reset_pwd_page.html')
+
+    if 'token' in request.args:
+        token = request.args.get('token')
+
+        if db_handler.check_valid_token(token):
+            email_token = db_handler.get_token_email(token)[1]
+            return render_template('reset_pwd_page.html', valid_token=True, email=email_token)
+        
+        else:
+            error = "Ce lien a expiré, veuillez recommencer."
+            return redirect(url_for('login_page', error=error))
 
 
 @app.route('/client_page', methods=['GET', 'POST'])

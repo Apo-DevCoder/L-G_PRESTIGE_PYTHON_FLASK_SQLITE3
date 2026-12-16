@@ -1,11 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Petit+Formal+Script&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reset_pwd_page.css') }}">
+    <link rel="icon" href="../static/icons/diamond.png" sizes="any">
+    <title>L&G PRESTIGE SERVICES</title>
 </head>
 <body>
-    <h1>EN CONSTRUCTION</h1>
+    <div class="reset_page">
+        <div class="logo">
+            <img src="../static/img/logo.png" alt="logo">
+        </div>
+        <div class="reset_form">
+            <h2 class="title">Réinitialisation de votre mot de passe.</h2>
+            <p class="subtitle">Pour acceder à votre espace client.</p>
+
+            {% if error %}
+                <div class="error">
+                    <p>{{ error }}</p>
+                </div>
+            {% endif %}
+
+            {% if valid_token %}
+                <form action="" method="POST">
+
+                    <p class="email">{{ email }}</p>
+                    <div class="form-field">
+                        <label for="new_password">Nouveau mot de passe</label>
+                        <input type="password" id="new_password" name="new_password" minlength="8" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="new_password_conf">Nouveau mot de passe</label>
+                        <input type="password" id="new_password_conf" name="new_password_conf" required>
+                    </div>
+
+                    <button type="submit">Enregistrer</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
 </body>
 </html>
