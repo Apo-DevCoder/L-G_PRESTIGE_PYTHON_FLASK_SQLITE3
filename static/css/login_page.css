@@ -145,10 +145,11 @@ body {
 }
 
 /* =========================================================
-   MESSAGES (erreur / succès)
+   MESSAGES (erreur / succès / reset_pwd_message)
    ========================================================= */
 .login_form .error,
-.login_form .success {
+.login_form .success,
+.login_form .reset_pwd_message {
     display: flex;
     align-items: flex-start;
     gap: 10px;
@@ -170,7 +171,8 @@ body {
     color: var(--error);
 }
 
-.login_form .success {
+.login_form .success,
+.login_form .reset_pwd_message {
     background: var(--success-bg);
     border: 1px solid var(--success-border);
     border-left: 3px solid var(--success);
@@ -178,7 +180,8 @@ body {
 }
 
 .login_form .error::before,
-.login_form .success::before {
+.login_form .success::before,
+.login_form .reset_pwd_message::before {
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
@@ -202,14 +205,35 @@ body {
     background: var(--error);
 }
 
-.login_form .success::before {
+.login_form .success::before,
+.login_form .reset_pwd_message::before {
     content: "✓";
     background: var(--success);
 }
 
 .login_form .error p,
-.login_form .success p {
+.login_form .success p,
+.login_form .reset_pwd_message p {
     margin: 0;
+}
+
+/* Lien dans le message de réinitialisation */
+.login_form .reset_pwd_message a {
+    color: var(--gold);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: var(--transition);
+}
+
+.login_form .reset_pwd_message a:hover {
+    color: var(--gold-shine);
+}
+
+.login_form .reset_pwd_message a:focus-visible {
+    outline: 2px solid var(--gold-shine);
+    outline-offset: 3px;
+    border-radius: 3px;
 }
 
 /* =========================================================
@@ -262,9 +286,9 @@ body {
 }
 
 /* =========================================================
-   LIEN MOT DE PASSE OUBLIÉ
+   LIEN RÉINITIALISER MOT DE PASSE (.reinit_pwd)
    ========================================================= */
-.login_form .reset_password {
+.login_form .reinit_pwd {
     text-align: right;
     font-size: 0.82em;
     font-weight: 300;
@@ -273,7 +297,7 @@ body {
     line-height: 1.4;
 }
 
-.login_form .reset_password a {
+.login_form .reinit_pwd a {
     color: var(--gold);
     font-weight: 600;
     text-decoration: underline;
@@ -281,11 +305,11 @@ body {
     transition: var(--transition);
 }
 
-.login_form .reset_password a:hover {
+.login_form .reinit_pwd a:hover {
     color: var(--gold-shine);
 }
 
-.login_form .reset_password a:focus-visible {
+.login_form .reinit_pwd a:focus-visible {
     outline: 2px solid var(--gold-shine);
     outline-offset: 3px;
     border-radius: 3px;
@@ -419,7 +443,8 @@ body {
     }
 
     .login_form .error,
-    .login_form .success {
+    .login_form .success,
+    .login_form .reset_pwd_message {
         font-size: 0.84em;
         padding: 12px 16px;
         margin-bottom: 20px;
@@ -434,7 +459,7 @@ body {
         font-size: 1em;
     }
 
-    .login_form .reset_password {
+    .login_form .reinit_pwd {
         font-size: 0.8em;
     }
 
@@ -484,7 +509,8 @@ body {
     }
 
     .login_form .error,
-    .login_form .success {
+    .login_form .success,
+    .login_form .reset_pwd_message {
         font-size: 0.8em;
         padding: 11px 14px;
         margin-bottom: 18px;
@@ -492,7 +518,8 @@ body {
     }
 
     .login_form .error::before,
-    .login_form .success::before {
+    .login_form .success::before,
+    .login_form .reset_pwd_message::before {
         width: 18px;
         height: 18px;
         font-size: 0.8em;
@@ -510,7 +537,7 @@ body {
         padding: 13px 14px;
     }
 
-    .login_form .reset_password {
+    .login_form .reinit_pwd {
         font-size: 0.78em;
     }
 
@@ -546,7 +573,8 @@ body {
     }
 
     .login_form .error,
-    .login_form .success {
+    .login_form .success,
+    .login_form .reset_pwd_message {
         font-size: 0.78em;
         padding: 10px 12px;
         margin-bottom: 16px;
@@ -556,7 +584,7 @@ body {
         padding: 12px 12px;
     }
 
-    .login_form .reset_password {
+    .login_form .reinit_pwd {
         font-size: 0.76em;
     }
 

@@ -23,6 +23,16 @@ class Database_Handler:
             ) 
         ''')
 
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS password_reset_tokens (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_email INTEGER NOT NULL,
+            token TEXT NOT NULL UNIQUE,
+            expires_at DATETIME NOT NULL,
+            used BOOLEAN DEFAULT 0
+            )
+        ''')
+
         conn.commit()
         conn.close()
 
@@ -56,3 +66,10 @@ class Database_Handler:
             user_password = user[5]
             return check_password(password, user_password)
         return False
+
+    def add_reset_token_to_db(self, user_email, token, expires_at):
+        conn = sqlite3.connect(self.path)
+        cursor = conn.cursor()
+        cursor.execute('INSERT INTO password_reset_tokens (user_email, token, expires_at) VALUES (?, ?, ?)', (user_email, token, expires_at))
+        conn.commit()
+        conn.close()

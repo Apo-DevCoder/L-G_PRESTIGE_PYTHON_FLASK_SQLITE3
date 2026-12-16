@@ -32,23 +32,42 @@
                 </div>
             {% endif %}
 
-            <form action="{{ url_for('login') }}" method="POST">
-                
-                <div class="form-field">
-                    <label for="log-email">Adresse e-mail</label>
-                    <input type="email" id="log-email" name="email" required>
+            {% if reset_pwd_message %}
+                <div class="reset_pwd_message">
+                    <p>{{ reset_pwd_message }}</p>
+                    <a href="{{ url_for('login_page') }}">Se connecter</a>
                 </div>
 
-                <div class="form-field">
-                    <label for="log-password">Mot de passe</label>
-                    <input type="password" id="log-password" name="password" required>
-                </div>
+            {% elif ask_reset %}
+                <form action="{{ url_for('forgot_pwd') }}" method="POST">
+                    
+                    <div class="form-field">
+                        <label for="log-email">Adresse e-mail</label>
+                        <input type="email" id="log-email" name="email" required>
+                    </div>
 
-                <p class="reset_password">Mot de passe oublié ? <a href="">réinitialiser</a></p>
+                    <button type="submit">Réinitialiser</button>
+                </form>
 
-                <button type="submit">Connexion</button>
-                <p class="switch">Pas de compte ? <a href="{{ url_for('register_page') }}">Inscrivez vous</a></p>
-            </form>
+            {% else %}
+                <form action="" method="POST">
+                    
+                    <div class="form-field">
+                        <label for="log-email">Adresse e-mail</label>
+                        <input type="email" id="log-email" name="email" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="log-password">Mot de passe</label>
+                        <input type="password" id="log-password" name="password" required>
+                    </div>
+
+                    <p class="reinit_pwd">Mot de passe oublié ? <a href="{{ url_for('login_page', ask_reset=True)}}">réinitialiser</a></p>
+
+                    <button type="submit">Connexion</button>
+                    <p class="switch">Pas de compte ? <a href="{{ url_for('register_page') }}">Inscrivez vous</a></p>
+                </form>
+            {% endif %}
         </div>
     </div>
 </body>
