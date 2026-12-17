@@ -27,9 +27,9 @@
             {% endif %}
 
             {% if valid_token %}
-                <form action="" method="POST">
+                <form action="{{ url_for('reset_pwd') }}" method="POST">
 
-                    <p class="email">{{ email }}</p>
+                    <p class="email">{{ session['email_token'] }}</p>
                     <div class="form-field">
                         <label for="new_password">Nouveau mot de passe</label>
                         <input type="password" id="new_password" name="new_password" minlength="8" required>

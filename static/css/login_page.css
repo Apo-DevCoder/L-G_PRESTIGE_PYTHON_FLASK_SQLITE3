@@ -145,11 +145,12 @@ body {
 }
 
 /* =========================================================
-   MESSAGES (erreur / succès / reset_pwd_message)
+   MESSAGES (erreur / succès / reset_pwd_message / reset_error)
    ========================================================= */
 .login_form .error,
 .login_form .success,
-.login_form .reset_pwd_message {
+.login_form .reset_pwd_message,
+.login_form .reset_error {
     display: flex;
     align-items: flex-start;
     gap: 10px;
@@ -164,7 +165,8 @@ body {
     line-height: 1.5;
 }
 
-.login_form .error {
+.login_form .error,
+.login_form .reset_error {
     background: var(--error-bg);
     border: 1px solid var(--error-border);
     border-left: 3px solid var(--error);
@@ -181,7 +183,8 @@ body {
 
 .login_form .error::before,
 .login_form .success::before,
-.login_form .reset_pwd_message::before {
+.login_form .reset_pwd_message::before,
+.login_form .reset_error::before {
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
@@ -200,7 +203,8 @@ body {
     line-height: 1;
 }
 
-.login_form .error::before {
+.login_form .error::before,
+.login_form .reset_error::before {
     content: "!";
     background: var(--error);
 }
@@ -213,12 +217,14 @@ body {
 
 .login_form .error p,
 .login_form .success p,
-.login_form .reset_pwd_message p {
+.login_form .reset_pwd_message p,
+.login_form .reset_error p {
     margin: 0;
 }
 
-/* Lien dans le message de réinitialisation */
-.login_form .reset_pwd_message a {
+/* Liens dans les messages */
+.login_form .reset_pwd_message a,
+.login_form .reset_error a {
     color: var(--gold);
     font-weight: 600;
     text-decoration: underline;
@@ -226,11 +232,13 @@ body {
     transition: var(--transition);
 }
 
-.login_form .reset_pwd_message a:hover {
+.login_form .reset_pwd_message a:hover,
+.login_form .reset_error a:hover {
     color: var(--gold-shine);
 }
 
-.login_form .reset_pwd_message a:focus-visible {
+.login_form .reset_pwd_message a:focus-visible,
+.login_form .reset_error a:focus-visible {
     outline: 2px solid var(--gold-shine);
     outline-offset: 3px;
     border-radius: 3px;
@@ -444,7 +452,8 @@ body {
 
     .login_form .error,
     .login_form .success,
-    .login_form .reset_pwd_message {
+    .login_form .reset_pwd_message,
+    .login_form .reset_error {
         font-size: 0.84em;
         padding: 12px 16px;
         margin-bottom: 20px;
@@ -510,7 +519,8 @@ body {
 
     .login_form .error,
     .login_form .success,
-    .login_form .reset_pwd_message {
+    .login_form .reset_pwd_message,
+    .login_form .reset_error {
         font-size: 0.8em;
         padding: 11px 14px;
         margin-bottom: 18px;
@@ -519,7 +529,8 @@ body {
 
     .login_form .error::before,
     .login_form .success::before,
-    .login_form .reset_pwd_message::before {
+    .login_form .reset_pwd_message::before,
+    .login_form .reset_error::before {
         width: 18px;
         height: 18px;
         font-size: 0.8em;
@@ -574,7 +585,8 @@ body {
 
     .login_form .error,
     .login_form .success,
-    .login_form .reset_pwd_message {
+    .login_form .reset_pwd_message,
+    .login_form .reset_error {
         font-size: 0.78em;
         padding: 10px 12px;
         margin-bottom: 16px;

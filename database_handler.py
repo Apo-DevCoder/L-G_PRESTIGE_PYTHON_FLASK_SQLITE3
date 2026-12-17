@@ -68,6 +68,13 @@ class Database_Handler:
             return check_password(password, user_password)
         return False
 
+    def update_password(self, email, password):
+        conn = sqlite3.connect(self.path)
+        cursor = conn.cursor()
+        cursor.execute('UPDATE users SET password = ? WHERE email = ?', (password, email))
+        conn.commit()
+        conn.close()
+
     def add_reset_token_to_db(self, user_email, token, expires_at):
         conn = sqlite3.connect(self.path)
         cursor = conn.cursor()

@@ -89,11 +89,15 @@ def login_page():
         error = request.args.get('error')
         return render_template('login_page.html', error=error)
 
-    if 'ask_reset' in request.args:
+    elif 'reset_error' in request.args:
+        reset_error = request.args.get('reset_error')
+        return render_template('login_page.html', reset_error=reset_error)
+        
+    elif 'ask_reset' in request.args:
         ask_reset = True
         return render_template('login_page.html', ask_reset=ask_reset)
 
-    if 'reset_pwd_message' in request.args:
+    elif 'reset_pwd_message' in request.args:
         reset_pwd_message = request.args.get('reset_pwd_message')
         return render_template('login_page.html', reset_pwd_message=reset_pwd_message)
 
@@ -135,28 +139,34 @@ def login():
 def forgot_pwd():
 
     if request.method == 'POST':
-
+        
         email = request.form['email']
 
-        token = secrets.token_urlsafe(32)
-        expires = datetime.now(UTC) + timedelta(minutes=15)
+        if db_handler.check_user_exists(email):
 
-        try:
-            db_handler.add_reset_token_to_db(email, token, expires)
+            token = secrets.token_urlsafe(32)
+            expires = datetime.now(UTC) + timedelta(minutes=15)
 
-            reset_link = url_for('reset_pwd_page', token=token, _external=True)
+            try:
+                db_handler.add_reset_token_to_db(email, token, expires)
 
-            msg = Message('L&G Prestige Services , réinitialisation de votre mot de passe.', recipients=[email])
-            msg.body = f'Veuillez cliquer sur le lien suivant pour réinitialiser votre mot de passe : {reset_link}'
-            mail.send(msg)
+                reset_link = url_for('reset_pwd_page', token=token, _external=True)
 
-            message = "Si l'adresse e-mail existe, un e-mail de réinitialisation a été envoyé."
-            return redirect(url_for('login_page', reset_pwd_message=message))
-        
-        except Exception as e:
-            print(e)
-            error = "Un problème est survenu. Veuillez réessayer."
-            return redirect(url_for('login_page', error=error))
+                msg = Message('L&G Prestige Services , réinitialisation de votre mot de passe.', recipients=[email])
+                msg.body = f'Veuillez cliquer sur le lien suivant pour réinitialiser votre mot de passe : {reset_link}'
+                mail.send(msg)
+
+                message = "Si l'adresse e-mail existe, un e-mail de réinitialisation a été envoyé."
+                return redirect(url_for('login_page', reset_pwd_message=message))
+            
+            except Exception as e:
+                print(e)
+                error = "Un problème est survenu. Veuillez réessayer."
+                return redirect(url_for('login_page', error=error))
+
+        else:
+            message = "Aucun compte ne correspond à cet e-mail."
+            return redirect(url_for('login_page', reset_error=message))
 
     return redirect(url_for('index'))
 
@@ -168,12 +178,44 @@ def reset_pwd_page():
         token = request.args.get('token')
 
         if db_handler.check_valid_token(token):
-            email_token = db_handler.get_token_email(token)[1]
-            return render_template('reset_pwd_page.html', valid_token=True, email=email_token)
+            session['email_token'] = db_handler.get_token_email(token)[1]
+            return render_template('reset_pwd_page.html', valid_token=True)
         
         else:
             error = "Ce lien a expiré, veuillez recommencer."
             return redirect(url_for('login_page', error=error))
+
+    return redirect(url_for('index'))
+
+
+@app.route('/reset_pwd', methods=['POST'])
+def reset_pwd():
+
+    if request.method == 'POST':
+        
+        password = request.form['new_password']
+        conf_password = request.form['new_password_conf']
+
+        if password != conf_password:
+            error = "Les mots de passe ne correspondent pas."
+            return render_template('reset_pwd_page.html', error=error, valid_token=True)
+
+        
+        hashed_password = hash_password(password)
+
+        try:
+            db_handler.update_password(session['email_token'], hashed_password)
+            session.clear()
+            success = "Mot de passe mis à jour avec succès."
+            return redirect(url_for('login_page', success=success))
+
+        except Exception as e:
+            print(e)
+            error = "Une erreur s'est produite, veuillez réessayer."
+            return redirect(url_for('reset_pwd_page', error=error, valid_token=True))
+
+    return redirect(url_for('index'))
+
 
 
 @app.route('/client_page', methods=['GET', 'POST'])

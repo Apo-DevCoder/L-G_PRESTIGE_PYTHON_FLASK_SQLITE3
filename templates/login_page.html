@@ -38,6 +38,12 @@
                     <a href="{{ url_for('login_page') }}">Se connecter</a>
                 </div>
 
+            {% elif reset_error %}
+                <div class="reset_error">
+                    <p>{{ reset_error }}</p>
+                    <a href="{{ url_for('register_page') }}">Inscrivez vous</a>
+                </div>
+
             {% elif ask_reset %}
                 <form action="{{ url_for('forgot_pwd') }}" method="POST">
                     
@@ -50,7 +56,7 @@
                 </form>
 
             {% else %}
-                <form action="" method="POST">
+                <form action="{{ url_for('login') }}" method="POST">
                     
                     <div class="form-field">
                         <label for="log-email">Adresse e-mail</label>
