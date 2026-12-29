@@ -17,11 +17,11 @@
             <button onclick="toggleMenu()"><img src="{{ url_for('static', filename='icons/menu.png') }}" alt="menu"></button>
         </div>
         <div class="categories">
-            <a class="logo" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='icons/logo.png') }}" alt="LOGO"></a>
+            <a class="logo" href="{{ url_for('client_page') }}#accueil"><img src="{{ url_for('static', filename='icons/logo.png') }}" alt="LOGO"></a>
             <a class="text" href="{{ url_for('client_page', personal_data=True) }}">MES INFOS PERSONNELS</a>
-            <a class="text" href="">DEMANDER UN DEVIS</a>
-            <a class="text" href="">MES DEVIS</a>
-            <a class="text" href="">CONTACT PAR E-MAIL</a>
+            <a class="text" href="{{ url_for('client_page', quote_request=True) }}">DEMANDER UN DEVIS</a>
+            <a class="text" href="{{ url_for('client_page') }}#active-quote">MES DEVIS</a>
+            <a class="text" href="{{ url_for('client_page') }}#contact-email">CONTACT PAR E-MAIL</a>
 
         </div>
         <div class="account">
@@ -31,11 +31,11 @@
         </div>
     </div>
     <div class="sandwich-menu" id="sandwich-menu">
-        <a href="#accueil">ACCUEIL</a>
+        <a href="{{ url_for('client_page') }}#accueil">ACCUEIL</a>
         <a href="{{ url_for('client_page', personal_data=True) }}">MES INFOS PERSONNELS</a>
-        <a href="">DEMANDER UN DEVIS</a>
-        <a href="">MES DEVIS</a>
-        <a href="">CONTACT PAR E-MAIL</a>
+        <a href="{{ url_for('client_page', quote_request=True) }}">DEMANDER UN DEVIS</a>
+        <a href="{{ url_for('client_page') }}#active-quote">MES DEVIS</a>
+        <a href="{{ url_for('client_page') }}#contact-email">CONTACT PAR E-MAIL</a>
     </div>
     {% if personal_data %}
 
@@ -55,29 +55,87 @@
 
                 <form action="{{ url_for('update_data') }}" method="POST">
 
-                <div class="form-row">
-                    <div class="form-field">
-                        <label for="reg-firstname">Prénom</label>
-                        <input type="text" id="reg-firstname" name="firstname" value="{{ session['personal_data'][1] }}" required>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="reg-firstname">Prénom</label>
+                            <input type="text" id="reg-firstname" name="firstname" value="{{ session['personal_data'][1] }}" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="reg-lastname">Nom</label>
+                            <input type="text" id="reg-lastname" name="lastname" value="{{ session['personal_data'][2] }}" required>
+                        </div>
                     </div>
+
                     <div class="form-field">
-                        <label for="reg-lastname">Nom</label>
-                        <input type="text" id="reg-lastname" name="lastname" value="{{ session['personal_data'][2] }}" required>
+                        <label for="reg-email">Adresse e-mail</label>
+                        <input type="email" id="reg-email" name="email" value="{{ session['personal_data'][3] }}" required>
                     </div>
-                </div>
 
-                <div class="form-field">
-                    <label for="reg-email">Adresse e-mail</label>
-                    <input type="email" id="reg-email" name="email" value="{{ session['personal_data'][3] }}" required>
-                </div>
+                    <div class="form-field">
+                        <label for="reg-phone">Téléphone <span class="form-optional">(facultatif)</span></label>
+                        <input type="tel" id="reg-phone" name="phone" value="{{ session['personal_data'][4] }}">
+                    </div>
 
-                <div class="form-field">
-                    <label for="reg-phone">Téléphone <span class="form-optional">(facultatif)</span></label>
-                    <input type="tel" id="reg-phone" name="phone" value="{{ session['personal_data'][4] }}">
-                </div>
+                    <button type="submit">Enregistrer</button>
+                </form>
+            </div>
+       </div>
 
-                <button type="submit">Enregistrer</button>
-            </form>
+    {% elif quote_request %}
+       <div class="quote-request">
+            <div class="left-subcontainer">
+                <img class="logo" src="{{ url_for('static', filename='img/logo.png') }}" alt="LOGO">
+                <h3>Demander un devis.</h3>
+                <p>Pour chaque demande de devis, un rendez-vous sera pris avec vous.</p>
+                <P>Nous visiterons ensemble le lieu de prestation afin d'etablir un devis répondant au mieux à votre demande.</P>
+            </div>
+
+            <div class="right-subcontainer">
+
+                {% if error %}
+                    <div class="error">
+                        <p>{{ error }}</p>
+                    </div>
+                {% endif %}
+
+                <form action="" method="POST">
+
+                    <div class="form-field">
+                        <label for="place_type">Type de lieu</label>
+                        <select name="place_type" id="place_type">
+                            <option value="professionnel">Site professionnel</option>
+                            <option value="maison">Maison / Pavillon</option>
+                            <option value="appartement">Appartement</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="prestation">Type de prestation</label>
+                            <select name="prestation" id="prestation">
+                                <option value="essentiel">Essentiel</option>
+                                <option value="confort">Confort</option>
+                                <option value="premium">Premium</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="room">Nombre de pièces</label>
+                            <input type="text" id="room" name="room" required>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="adress">Adresse du lieu de prestation</label>
+                        <input type="text" id="adress" name="adress" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="message">Informations complémentaires ou message</label>
+                        <textarea name="message" id="message"></textarea>
+                    </div>
+
+                    <button type="submit">Envoyer la demande</button>
+                </form>
             </div>
        </div>
     
@@ -96,6 +154,33 @@
                 <p>Dans cette espace , vous avez accès aux demandes de devis et consulter les demandes déjà effectuer.</p>
                 <p>Vous pouvez faire une demande de renseignement par e-mail et modifier vos informations personnels.</p>
             </div>
+        </section>
+
+        <section class="active-quote" id="active-quote">
+            <h3>Devis en cours</h3>
+
+            {% if active_quote %}
+                {% for quote in active_quote %}
+                    <div class="quote">
+                        <p>devis en cours</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-quote">
+                    <p>Aucun devis en cours.</p>
+                </div>
+            {% endif %}
+        </section>
+
+        <section class="contact-email" id="contact-email">
+            <h3>Contact par e-mail</h3>
+            <p>Pour toutes demandes de devis, veuillez vous rendre sur la rubrique <span>"DEMANDER UN DEVIS"</span></p>
+
+            <form action="" method="" class="send-email">
+                <p>Ecrivez votre message :</p>
+                <textarea name="message" id="message"></textarea>
+                <button type="submit">Envoyer</button>
+            </form>
         </section>
 
     {% endif %}

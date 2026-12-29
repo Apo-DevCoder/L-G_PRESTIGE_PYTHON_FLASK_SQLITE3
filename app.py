@@ -234,7 +234,18 @@ def client_page():
                 user_data = db_handler.get_user(session['user_email'])
                 session['personal_data'] = user_data
                 return render_template('client_page.html', personal_data=True)
-            
+
+        if "quote_request" in request.args:
+        
+                    if "error" in request.args:
+                        error = request.args['error']
+                        return render_template('client_page.html', quote_request=True, error=error)
+                    
+                    else:
+                        user_data = db_handler.get_user(session['user_email'])
+                        session['personal_data'] = user_data
+                        return render_template('client_page.html', quote_request=True)
+        
         else:
 
             if "success" in request.args:
