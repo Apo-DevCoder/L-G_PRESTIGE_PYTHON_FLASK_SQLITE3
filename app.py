@@ -221,7 +221,49 @@ def reset_pwd():
 @app.route('/client_page', methods=['GET', 'POST'])
 def client_page():
     if session['user']:
-        return render_template('client_page.html')
+
+        if "personal_data" in request.args:
+
+            if "error" in request.args:
+                error = request.args['error']
+                user_data = db_handler.get_user(session['user_email'])
+                session['personal_data'] = user_data
+                return render_template('client_page.html', personal_data=True, error=error)
+            
+            else:
+                user_data = db_handler.get_user(session['user_email'])
+                session['personal_data'] = user_data
+                return render_template('client_page.html', personal_data=True)
+            
+        else:
+
+            if "success" in request.args:
+                success = request.args['success']
+                return render_template('client_page.html', success=success)
+            
+            else:
+                return render_template('client_page.html')
+
+    return redirect(url_for('index'))
+
+
+@app.route('/update_data', methods=['POST'])
+def update_data():
+    if session['user']:
+        firstname = request.form['firstname']
+        lastname = request.form['lastname']
+        email = request.form['email']
+        phone = request.form['phone']
+
+        try:
+            db_handler.update_user(session['user_id'], firstname, lastname, email, phone)
+            success = "Les informations ont été mises à jour avec succès."
+            print(success)
+            return redirect(url_for('client_page', success=success))
+        except:
+            error = "Une erreur s'est produite lors de la mise à jour des informations."
+            print(error)
+            return redirect(url_for('client_page', personal_data=True, error=error))
 
     return redirect(url_for('index'))
 

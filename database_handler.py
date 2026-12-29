@@ -45,6 +45,13 @@ class Database_Handler:
         conn.commit()
         conn.close()
 
+    def update_user(self, user_id, firstname, lastname, email, phone):
+        conn = sqlite3.connect(self.path)
+        cursor = conn.cursor()
+        cursor.execute('UPDATE users SET firstname = ?, lastname = ?, email = ?, phone = ? WHERE id = ?', (firstname, lastname, email, phone, user_id))
+        conn.commit()
+        conn.close()
+
     def get_user(self, email):
         conn = sqlite3.connect(self.path)
         cursor = conn.cursor()
