@@ -124,3 +124,11 @@ class Database_Handler:
         cursor.execute('INSERT INTO quotes (created_at, user_email, place_type, prestation, room, adress, message) VALUES (?, ?, ?, ?, ?, ?, ?)', (created_at, user_email, place_type, prestation, room, adress, message))
         conn.commit()
         conn.close()
+
+    def get_quotes(self, email):
+            conn = sqlite3.connect(self.path)
+            cursor = conn.cursor()
+            cursor.execute('SELECT * FROM quotes WHERE user_email = ?', (email,))
+            user_quotes = cursor.fetchall()
+            conn.close()
+            return user_quotes
