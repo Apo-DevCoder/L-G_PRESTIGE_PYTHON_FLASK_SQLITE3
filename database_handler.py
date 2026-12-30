@@ -27,10 +27,23 @@ class Database_Handler:
         cursor.execute('''
             CREATE TABLE IF NOT EXISTS password_reset_tokens (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_email INTEGER NOT NULL,
+            user_email TEXT NOT NULL,
             token TEXT NOT NULL UNIQUE,
             expires_at DATETIME NOT NULL,
             used BOOLEAN DEFAULT 0
+            )
+        ''')
+
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS quotes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            created_at DATETIME NOT NULL,
+            user_email TEXT NOT NULL,
+            place_type TEXT NOT NULL,
+            prestation TEXT NOT NULL,
+            room TEXT NOT NULL,
+            adress TEXT NOT NULL,
+            message TEXT NOT NULL                  
             )
         ''')
 
@@ -98,9 +111,16 @@ class Database_Handler:
         return valid_token is not None
 
     def get_token_email(self, token):
-            conn = sqlite3.connect(self.path)
-            cursor = conn.cursor()
-            cursor.execute('SELECT * FROM password_reset_tokens WHERE token = ?', (token,))
-            token_user = cursor.fetchone()
-            conn.close()
-            return token_user
+        conn = sqlite3.connect(self.path)
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM password_reset_tokens WHERE token = ?', (token,))
+        token_user = cursor.fetchone()
+        conn.close()
+        return token_user
+
+    def save_quote(self, created_at, user_email, place_type, prestation, room, adress, message):
+        conn = sqlite3.connect(self.path)
+        cursor = conn.cursor()
+        cursor.execute('INSERT INTO quotes (created_at, user_email, place_type, prestation, room, adress, message) VALUES (?, ?, ?, ?, ?, ?, ?)', (created_at, user_email, place_type, prestation, room, adress, message))
+        conn.commit()
+        conn.close()

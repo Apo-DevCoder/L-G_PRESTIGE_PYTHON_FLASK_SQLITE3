@@ -121,6 +121,7 @@ def login():
             if db_handler.check_password(email, password):
                 session['user_id'] = db_handler.get_user(email)[0]
                 session['user'] = db_handler.get_user(email)[1]
+                session['user_lastname'] = db_handler.get_user(email)[2]
                 session['user_email'] = db_handler.get_user(email)[3]
                 return redirect(url_for('index'))
             else:
@@ -269,12 +270,48 @@ def update_data():
         try:
             db_handler.update_user(session['user_id'], firstname, lastname, email, phone)
             success = "Les informations ont été mises à jour avec succès."
-            print(success)
             return redirect(url_for('client_page', success=success))
         except:
             error = "Une erreur s'est produite lors de la mise à jour des informations."
-            print(error)
             return redirect(url_for('client_page', personal_data=True, error=error))
+
+    return redirect(url_for('index'))
+
+
+@app.route('/save_quote', methods=['POST'])
+def save_quote():
+    if session['user']:
+
+        created_at = datetime.now(UTC)
+        user_email = session['user_email']
+        place_type = request.form['place_type']
+        prestation = request.form['prestation']
+        room = request.form['room']
+        adress = request.form['adress']
+        message = request.form['message']
+
+        try:
+            db_handler.save_quote(created_at, user_email, place_type, prestation, room, adress, message)
+
+            msg = Message('NO REPLY: L&G Prestige Services , demande de devis.', recipients=[os.getenv('TEST_EMAIL')])
+            msg.body = (f'Vous avez une demande de devis de la part de {session['user'].upper()} {session['user_lastname'].upper()}.\n'
+                        f'Vous pouvez contacter le client par email : {session['user_email']}.\n\n'
+                        f'Créer le {created_at.strftime("%d-%m-%Y")}\n'
+                        f'Adresse : {adress}\n'
+                        f'Type de lieu : {place_type}\n'
+                        f'Nombre de pièces : {room}\n'
+                        f'Prestation : {prestation}\n'
+                        f'Message ou infos complémentaires : \n\n{message}\n\n\n\n'
+                        'Message automatique du serveur L&G Prestige Services.')
+            
+            mail.send(msg)
+
+            success = "Votre demande de devis a correctement été envoyée. Nous vous contacterons dans les plus brefs délais."
+            return redirect(url_for('client_page', success=success))
+        except Exception as e:
+            print(e)
+            error = "Une erreur s'est produite lors de l'enregistrement de votre demande de devis."
+            return redirect(url_for('client_page', quote_request=True, error=error))
 
     return redirect(url_for('index'))
 

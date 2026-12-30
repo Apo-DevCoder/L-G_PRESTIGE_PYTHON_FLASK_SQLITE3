@@ -98,7 +98,7 @@
                     </div>
                 {% endif %}
 
-                <form action="" method="POST">
+                <form action="{{ url_for('save_quote')}}" method="POST">
 
                     <div class="form-field">
                         <label for="place_type">Type de lieu</label>
