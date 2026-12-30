@@ -271,7 +271,13 @@
                     </div>
                 </div>
             </fieldset>
-            <a href="" class="devis-btn">Demandez votre devis gratuit</a>
+
+            {% if session['user'] %}
+                <a href="{{ url_for('client_page', quote_request=True) }}" class="devis-btn">Demandez votre devis gratuit</a>
+            {% else %}
+               <a href="{{ url_for('login_page') }}" class="devis-btn">Demandez votre devis gratuit</a>
+            {% endif %}
+
             <div class="end-section">
                 <p class="little-title">Parlons de votre projet</p>
                 <div class="blocks">

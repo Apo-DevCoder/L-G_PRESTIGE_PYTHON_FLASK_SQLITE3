@@ -223,6 +223,10 @@ def reset_pwd():
 def client_page():
     if session['user']:
 
+        active_quote = db_handler.get_quotes(session['user_email'])
+        session['active_quote'] = active_quote
+
+
         if "personal_data" in request.args:
 
             if "error" in request.args:
@@ -254,6 +258,7 @@ def client_page():
                 return render_template('client_page.html', success=success)
             
             else:
+                print(session['active_quote'])
                 return render_template('client_page.html')
 
     return redirect(url_for('index'))
@@ -282,7 +287,7 @@ def update_data():
 def save_quote():
     if session['user']:
 
-        created_at = datetime.now(UTC)
+        created_at = datetime.now(UTC).strftime("%d/%m/%Y à %H:%M")
         user_email = session['user_email']
         place_type = request.form['place_type']
         prestation = request.form['prestation']
@@ -293,18 +298,18 @@ def save_quote():
         try:
             db_handler.save_quote(created_at, user_email, place_type, prestation, room, adress, message)
 
-            msg = Message('NO REPLY: L&G Prestige Services , demande de devis.', recipients=[os.getenv('TEST_EMAIL')])
-            msg.body = (f'Vous avez une demande de devis de la part de {session['user'].upper()} {session['user_lastname'].upper()}.\n'
-                        f'Vous pouvez contacter le client par email : {session['user_email']}.\n\n'
-                        f'Créer le {created_at.strftime("%d-%m-%Y")}\n'
-                        f'Adresse : {adress}\n'
-                        f'Type de lieu : {place_type}\n'
-                        f'Nombre de pièces : {room}\n'
-                        f'Prestation : {prestation}\n'
-                        f'Message ou infos complémentaires : \n\n{message}\n\n\n\n'
-                        'Message automatique du serveur L&G Prestige Services.')
+            # msg = Message('NO REPLY: L&G Prestige Services , demande de devis.', recipients=[os.getenv('TEST_EMAIL')])
+            # msg.body = (f'Vous avez une demande de devis de la part de {session['user'].upper()} {session['user_lastname'].upper()}.\n'
+            #             f'Vous pouvez contacter le client par email : {session['user_email']}.\n\n'
+            #             f'Créer le {created_at.strftime("%d-%m-%Y")}\n'
+            #             f'Adresse : {adress}\n'
+            #             f'Type de lieu : {place_type}\n'
+            #             f'Nombre de pièces : {room}\n'
+            #             f'Prestation : {prestation}\n'
+            #             f'Message ou infos complémentaires : \n\n{message}\n\n\n\n'
+            #             'Message automatique du serveur L&G Prestige Services.')
             
-            mail.send(msg)
+            # mail.send(msg)
 
             success = "Votre demande de devis a correctement été envoyée. Nous vous contacterons dans les plus brefs délais."
             return redirect(url_for('client_page', success=success))

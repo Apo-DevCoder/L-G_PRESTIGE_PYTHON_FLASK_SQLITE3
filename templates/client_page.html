@@ -103,9 +103,9 @@
                     <div class="form-field">
                         <label for="place_type">Type de lieu</label>
                         <select name="place_type" id="place_type">
-                            <option value="professionnel">Site professionnel</option>
-                            <option value="maison">Maison / Pavillon</option>
-                            <option value="appartement">Appartement</option>
+                            <option value="Site professionnel">Site professionnel</option>
+                            <option value="Maison">Maison / Pavillon</option>
+                            <option value="Appartement">Appartement</option>
                         </select>
                     </div>
 
@@ -159,10 +159,24 @@
         <section class="active-quote" id="active-quote">
             <h3>Devis en cours</h3>
 
-            {% if active_quote %}
-                {% for quote in active_quote %}
+            {% if session['active_quote'] %}
+                {% for quote in session['active_quote'] %}
                     <div class="quote">
-                        <p>devis en cours</p>
+                        <div class="left">
+                            <p class="date">Devis du {{ quote[1] }}</p>
+                            <p><span>Lieu :</span> {{ quote[6] }}</p>
+                            <p><span>Type :</span> {{ quote[3] }} de {{ quote[5] }} pièces</p>
+                            <p><span>Prestation demandée :</span> {{ quote[4] }}</p>
+                        </div>
+                        <div class="right">
+                            {% if quote[3] == "Site professionnel" %}
+                               <img src="../static/img/building.webp" alt="building">
+                            {% elif quote[3] == "Maison" %}
+                                <img src="../static/img/house.webp" alt="house">
+                            {% else %}
+                                <img src="../static/img/appart.webp" alt="apartment">
+                            {% endif %}
+                        </div>
                     </div>
                 {% endfor %}
             {% else %}
