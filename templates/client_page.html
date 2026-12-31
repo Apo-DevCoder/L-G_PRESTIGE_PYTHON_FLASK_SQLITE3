@@ -187,14 +187,19 @@
         </section>
 
         <section class="contact-email" id="contact-email">
-            <h3>Contact par e-mail</h3>
-            <p>Pour toutes demandes de devis, veuillez vous rendre sur la rubrique <span>"DEMANDER UN DEVIS"</span></p>
+            <div class="left">
+                <img src="../static/img/mail.webp" alt="email">
+            </div>
+            <div class="right">
+                <h3>Contact par e-mail</h3>
+                <p>Pour toutes demandes de devis, veuillez vous rendre sur la rubrique <span>"DEMANDER UN DEVIS"</span></p>
 
-            <form action="" method="" class="send-email">
-                <p>Ecrivez votre message :</p>
-                <textarea name="message" id="message"></textarea>
-                <button type="submit">Envoyer</button>
-            </form>
+                <form action="{{ url_for('send_mail') }}" method="POST" class="send-email">
+                    <p>Ecrivez votre message :</p>
+                    <textarea name="message" id="message"></textarea>
+                    <button type="submit">Envoyer</button>
+                </form>
+            </div>
         </section>
 
     {% endif %}

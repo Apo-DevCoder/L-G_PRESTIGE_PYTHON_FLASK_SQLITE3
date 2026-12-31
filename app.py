@@ -298,18 +298,18 @@ def save_quote():
         try:
             db_handler.save_quote(created_at, user_email, place_type, prestation, room, adress, message)
 
-            # msg = Message('NO REPLY: L&G Prestige Services , demande de devis.', recipients=[os.getenv('TEST_EMAIL')])
-            # msg.body = (f'Vous avez une demande de devis de la part de {session['user'].upper()} {session['user_lastname'].upper()}.\n'
-            #             f'Vous pouvez contacter le client par email : {session['user_email']}.\n\n'
-            #             f'Créer le {created_at.strftime("%d-%m-%Y")}\n'
-            #             f'Adresse : {adress}\n'
-            #             f'Type de lieu : {place_type}\n'
-            #             f'Nombre de pièces : {room}\n'
-            #             f'Prestation : {prestation}\n'
-            #             f'Message ou infos complémentaires : \n\n{message}\n\n\n\n'
-            #             'Message automatique du serveur L&G Prestige Services.')
+            msg = Message('NO REPLY: L&G Prestige Services , demande de devis.', recipients=[os.getenv('TEST_EMAIL')])
+            msg.body = (f'Vous avez une demande de devis de la part de {session['user'].upper()} {session['user_lastname'].upper()}.\n'
+                        f'Vous pouvez contacter le client par email : {session['user_email']}.\n\n'
+                        f'Créer le {created_at.strftime("%d-%m-%Y")}\n'
+                        f'Adresse : {adress}\n'
+                        f'Type de lieu : {place_type}\n'
+                        f'Nombre de pièces : {room}\n'
+                        f'Prestation : {prestation}\n'
+                        f'Message ou infos complémentaires : \n\n{message}\n\n\n\n'
+                        'Message automatique du serveur L&G Prestige Services.')
             
-            # mail.send(msg)
+            mail.send(msg)
 
             success = "Votre demande de devis a correctement été envoyée. Nous vous contacterons dans les plus brefs délais."
             return redirect(url_for('client_page', success=success))
@@ -319,6 +319,30 @@ def save_quote():
             return redirect(url_for('client_page', quote_request=True, error=error))
 
     return redirect(url_for('index'))
+
+
+@app.route('/send_mail', methods=['POST'])
+def send_mail():
+
+    if session['user']:
+
+        mail_message = request.form['message']
+
+        try:
+            msg = Message('NO REPLY: L&G Prestige Services, nouveau message client.', recipients=[os.getenv('TEST_EMAIL')])
+            msg.body = (f"Message de {session['user']} {session['user_lastname']} : {session['user_email']}\n\n"
+                        f"""Message : \n\n{mail_message} """)
+
+            mail.send(msg)
+            success = "Votre message a été envoyé avec succès."
+            return redirect(url_for('client_page', success=success))
+        
+        except Exception as e:
+            error = "Une erreur s'est produite lors de l'envoi du message."
+            return redirect(url_for('client_page', error=error))
+
+    return redirect(url_for('index'))
+
 
 
 @app.route('/logout')

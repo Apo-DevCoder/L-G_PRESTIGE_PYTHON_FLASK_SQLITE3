@@ -1201,7 +1201,7 @@ body {
 }
 
 /* =========================================================
-   CONTACT EMAIL (contact par e-mail)
+   CONTACT EMAIL — BLOC UNIFIÉ
    ========================================================= */
 #contact-email {
     scroll-margin-top: 100px;
@@ -1210,13 +1210,12 @@ body {
 .contact-email {
     width: 99%;
     max-width: 1400px;
+    min-height: 520px;
     margin: 22px auto;
-    padding: 36px 32px;
 
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: stretch;
-    gap: 18px;
 
     background: var(--brown-900);
     border-radius: var(--radius-lg);
@@ -1225,6 +1224,7 @@ body {
         0 0 0 1px rgba(197, 160, 89, 0.25);
 
     position: relative;
+    overflow: hidden;
 }
 
 .contact-email::before {
@@ -1236,9 +1236,61 @@ body {
     height: 2px;
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
     opacity: 0.8;
+    z-index: 2;
 }
 
-.contact-email h3 {
+/* --- Partie gauche : image intégrée (panneau visuel) --- */
+.contact-email .left {
+    flex: 0 0 38%;
+    max-width: 480px;
+    min-height: 520px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    position: relative;
+
+    background: var(--brown-800);
+}
+
+.contact-email .left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Dégradé de transition entre l'image et le formulaire */
+.contact-email .left::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 60px;
+    background: linear-gradient(90deg, transparent, var(--brown-900));
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* --- Partie droite : formulaire (même bloc) --- */
+.contact-email .right {
+    flex: 1 1 auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 36px;
+
+    background: var(--brown-900);
+    position: relative;
+}
+
+.contact-email .right h3 {
     font-family: "Petit Formal Script", cursive;
     font-weight: bold;
     font-size: 1.9em;
@@ -1247,39 +1299,41 @@ body {
         0 2px 6px rgba(0, 0, 0, 0.9),
         0 0 14px rgba(197, 160, 89, 0.3);
     letter-spacing: 0.5px;
-    margin: 0 0 4px;
+    margin: 0 0 16px;
     text-align: center;
 }
 
-.contact-email > p {
-    margin: 0;
+.contact-email .right > p {
+    margin: 0 0 22px;
     font-size: 0.98em;
     font-weight: 300;
     color: var(--text-soft);
     text-align: center;
     line-height: 1.6;
     letter-spacing: 0.3px;
+    max-width: 560px;
 }
 
-.contact-email > p span {
+.contact-email .right > p span {
     color: var(--gold-light);
     font-weight: 600;
     letter-spacing: 0.5px;
 }
 
+/* Formulaire d'envoi d'e-mail */
 .contact-email .send-email {
     width: 100%;
-    max-width: 720px;
+    max-width: 620px;
     margin: 0 auto;
 
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
 }
 
 .contact-email .send-email p {
     margin: 0;
-    font-size: 0.9em;
+    font-size: 0.82em;
     font-weight: 600;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -1466,10 +1520,19 @@ body {
 
     /* CONTACT EMAIL */
     .contact-email {
-        padding: 30px 26px;
+        min-height: 460px;
     }
 
-    .contact-email h3 {
+    .contact-email .left {
+        flex: 0 0 40%;
+        min-height: 460px;
+    }
+
+    .contact-email .right {
+        padding: 32px 26px;
+    }
+
+    .contact-email .right h3 {
         font-size: 1.7em;
     }
 }
@@ -1555,12 +1618,39 @@ body {
         max-height: 150px;
     }
 
-    /* CONTACT EMAIL */
+    /* CONTACT EMAIL : image au-dessus, formulaire en dessous, mais toujours un seul bloc */
     .contact-email {
-        padding: 26px 22px;
+        flex-direction: column;
+        min-height: auto;
     }
 
-    .contact-email h3 {
+    .contact-email .left {
+        flex: 0 0 auto;
+        max-width: 100%;
+        min-height: 260px;
+    }
+
+    .contact-email .left img {
+        min-height: 260px;
+        max-height: 340px;
+    }
+
+    /* Dégradé horizontal → vertical quand empilé */
+    .contact-email .left::after {
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: auto;
+        height: 70px;
+        background: linear-gradient(180deg, transparent, var(--brown-900));
+    }
+
+    .contact-email .right {
+        padding: 30px 24px;
+    }
+
+    .contact-email .right h3 {
         font-size: 1.55em;
     }
 }
@@ -1799,17 +1889,33 @@ body {
     .contact-email {
         width: 96%;
         margin: 16px auto;
-        padding: 22px 18px;
         border-radius: var(--radius-md);
-        gap: 14px;
     }
 
-    .contact-email h3 {
+    .contact-email .left {
+        min-height: 180px;
+    }
+
+    .contact-email .left img {
+        min-height: 180px;
+        max-height: 240px;
+    }
+
+    .contact-email .left::after {
+        height: 60px;
+    }
+
+    .contact-email .right {
+        padding: 24px 18px;
+    }
+
+    .contact-email .right h3 {
         font-size: 1.4em;
     }
 
-    .contact-email > p {
+    .contact-email .right > p {
         font-size: 0.9em;
+        margin-bottom: 16px;
     }
 
     .contact-email .send-email {
@@ -1969,15 +2075,28 @@ body {
     }
 
     /* CONTACT EMAIL */
-    .contact-email {
+    .contact-email .left {
+        min-height: 140px;
+    }
+
+    .contact-email .left img {
+        min-height: 140px;
+        max-height: 190px;
+    }
+
+    .contact-email .left::after {
+        height: 50px;
+    }
+
+    .contact-email .right {
         padding: 18px 14px;
     }
 
-    .contact-email h3 {
+    .contact-email .right h3 {
         font-size: 1.2em;
     }
 
-    .contact-email > p {
+    .contact-email .right > p {
         font-size: 0.85em;
     }
 
