@@ -36,6 +36,11 @@ def index():
     return render_template('index.html')
 
 
+@app.route('/infos_site', methods=['GET', 'POST'])
+def infos_site():
+    return render_template('infos_site.html')
+
+
 @app.route('/register_page', methods=['GET', 'POST'])
 def register_page():
 

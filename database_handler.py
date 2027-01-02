@@ -126,9 +126,9 @@ class Database_Handler:
         conn.close()
 
     def get_quotes(self, email):
-            conn = sqlite3.connect(self.path)
-            cursor = conn.cursor()
-            cursor.execute('SELECT * FROM quotes WHERE user_email = ?', (email,))
-            user_quotes = cursor.fetchall()
-            conn.close()
-            return user_quotes
+        conn = sqlite3.connect(self.path)
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM quotes WHERE user_email = ?', (email,))
+        user_quotes = cursor.fetchall()
+        conn.close()
+        return user_quotes
